@@ -1,0 +1,439 @@
+{
+  "updated": "2026-12-30",
+  "categories": [
+    {
+      "id": "chat",
+      "name": "محادثة",
+      "items": [
+        {
+          "name": "ChatGPT",
+          "url": "https://chatgpt.com",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Claude",
+          "url": "https://claude.ai",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Gemini",
+          "url": "https://gemini.google.com",
+          "note": "مجاني · محتاج حساب جوجل"
+        },
+        {
+          "name": "Copilot",
+          "url": "https://copilot.com",
+          "note": "مجاني · محتاج حساب مايكروسوفت"
+        },
+        {
+          "name": "Perplexity",
+          "url": "https://www.perplexity.ai",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "HuggingChat",
+          "url": "https://huggingface.co/chat",
+          "note": "مجاني · محتاج حساب Hugging Face"
+        },
+        {
+          "name": "Poe",
+          "url": "https://poe.com",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Pi",
+          "url": "https://pi.ai",
+          "note": "مجاني · محتاج حساب"
+        },
+        {
+          "name": "You.com",
+          "url": "https://you.com",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Character.ai",
+          "url": "https://character.ai",
+          "note": "مجاني · محتاج حساب"
+        }
+      ]
+    },
+    {
+      "id": "image",
+      "name": "صور",
+      "items": [
+        {
+          "name": "Stable Diffusion",
+          "url": "https://stability.ai",
+          "note": "محتاج حساب · فيه رصيد مجاني محدود"
+        },
+        {
+          "name": "Midjourney",
+          "url": "https://www.midjourney.com",
+          "note": "محتاج اشتراك مدفوع"
+        },
+        {
+          "name": "DALL·E",
+          "url": "https://openai.com/index/dall-e-3",
+          "note": "محتاج رصيد مدفوع (عبر OpenAI)"
+        },
+        {
+          "name": "Leonardo",
+          "url": "https://leonardo.ai",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Ideogram",
+          "url": "https://ideogram.ai",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Craiyon",
+          "url": "https://craiyon.com",
+          "note": "مجاني · من غير حساب"
+        },
+        {
+          "name": "Playground",
+          "url": "https://playgroundai.com",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Recraft",
+          "url": "https://www.recraft.ai",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Krea",
+          "url": "https://www.krea.ai",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Magnific",
+          "url": "https://www.magnific.com",
+          "note": "محتاج اشتراك مدفوع"
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "name": "فيديو",
+      "items": [
+        {
+          "name": "Runway",
+          "url": "https://runway.com",
+          "note": "محتاج حساب · رصيد مجاني محدود"
+        },
+        {
+          "name": "Pika",
+          "url": "https://pika.art",
+          "note": "محتاج حساب · رصيد مجاني محدود"
+        },
+        {
+          "name": "Luma",
+          "url": "https://lumalabs.ai",
+          "note": "محتاج حساب · رصيد مجاني محدود"
+        },
+        {
+          "name": "Sora",
+          "url": "https://sora.com",
+          "note": "محتاج اشتراك مدفوع"
+        },
+        {
+          "name": "Kling",
+          "url": "https://kling.ai",
+          "note": "محتاج حساب · رصيد مجاني محدود"
+        },
+        {
+          "name": "Hailuo",
+          "url": "https://hailuoai.video",
+          "note": "محتاج حساب · رصيد مجاني محدود"
+        },
+        {
+          "name": "Haiper",
+          "url": "https://haiper.ai",
+          "note": "محتاج حساب · رصيد مجاني محدود"
+        },
+        {
+          "name": "Genmo",
+          "url": "https://www.genmo.ai",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Kaiber",
+          "url": "https://kaiber.ai",
+          "note": "محتاج اشتراك مدفوع"
+        },
+        {
+          "name": "CapCut",
+          "url": "https://www.capcut.com",
+          "note": "مجاني · محتاج حساب"
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "name": "صوت",
+      "items": [
+        {
+          "name": "Suno",
+          "url": "https://suno.com",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Udio",
+          "url": "https://www.udio.com",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "ElevenLabs",
+          "url": "https://elevenlabs.io",
+          "note": "مجاني بحدود · فيه API بمفتاح مجاني"
+        },
+        {
+          "name": "Mubert",
+          "url": "https://mubert.com",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Soundful",
+          "url": "https://soundful.com",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Boomy",
+          "url": "https://boomy.com",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Loudly",
+          "url": "https://www.loudly.com",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Beatoven",
+          "url": "https://www.beatoven.ai",
+          "note": "مجاني بحدود · محتاج حساب"
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "name": "كود",
+      "items": [
+        {
+          "name": "Copilot",
+          "url": "https://github.com/features/copilot",
+          "note": "فيه خطة مجانية محدودة · محتاج حساب GitHub"
+        },
+        {
+          "name": "Devin (Windsurf/Codeium)",
+          "url": "https://devin.ai",
+          "note": "فيه خطة مجانية · محتاج حساب"
+        },
+        {
+          "name": "Cursor",
+          "url": "https://cursor.com",
+          "note": "فيه خطة مجانية محدودة · محتاج حساب"
+        },
+        {
+          "name": "Replit",
+          "url": "https://replit.com",
+          "note": "فيه خطة مجانية · محتاج حساب"
+        },
+        {
+          "name": "Blackbox",
+          "url": "https://www.blackbox.ai",
+          "note": "فيه خطة مجانية · محتاج حساب"
+        },
+        {
+          "name": "v0",
+          "url": "https://v0.app",
+          "note": "فيه رصيد مجاني · محتاج حساب"
+        },
+        {
+          "name": "Bolt",
+          "url": "https://bolt.new",
+          "note": "فيه رصيد مجاني · محتاج حساب"
+        },
+        {
+          "name": "Lovable",
+          "url": "https://lovable.dev",
+          "note": "فيه رصيد مجاني · محتاج حساب"
+        },
+        {
+          "name": "Aider",
+          "url": "https://aider.chat",
+          "note": "مجاني مفتوح المصدر · محتاج مفتاح API"
+        },
+        {
+          "name": "Continue",
+          "url": "https://continue.dev",
+          "note": "مجاني مفتوح المصدر · محتاج مفتاح API"
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "name": "كتابة",
+      "items": [
+        {
+          "name": "Jasper",
+          "url": "https://www.jasper.ai",
+          "note": "محتاج اشتراك مدفوع"
+        },
+        {
+          "name": "Copy.ai",
+          "url": "https://www.copy.ai",
+          "note": "فيه خطة مجانية محدودة"
+        },
+        {
+          "name": "Writesonic",
+          "url": "https://writesonic.com",
+          "note": "فيه خطة مجانية محدودة"
+        },
+        {
+          "name": "Rytr",
+          "url": "https://rytr.me",
+          "note": "فيه خطة مجانية محدودة"
+        },
+        {
+          "name": "QuillBot",
+          "url": "https://quillbot.com",
+          "note": "مجاني بحدود"
+        },
+        {
+          "name": "Grammarly",
+          "url": "https://www.grammarly.com",
+          "note": "مجاني بحدود"
+        },
+        {
+          "name": "Notion AI",
+          "url": "https://www.notion.com/product/ai",
+          "note": "محتاج اشتراك مدفوع"
+        },
+        {
+          "name": "Gamma",
+          "url": "https://gamma.app",
+          "note": "فيه رصيد مجاني · محتاج حساب"
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "name": "بحث",
+      "items": [
+        {
+          "name": "Perplexity",
+          "url": "https://www.perplexity.ai",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Elicit",
+          "url": "https://elicit.com",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Consensus",
+          "url": "https://consensus.app",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "SciSpace",
+          "url": "https://scispace.com",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Gemini Notebook",
+          "url": "https://notebook.google.com",
+          "note": "مجاني · محتاج حساب جوجل"
+        },
+        {
+          "name": "ChatPDF",
+          "url": "https://www.chatpdf.com",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Humata",
+          "url": "https://www.humata.ai",
+          "note": "مجاني بحدود · محتاج حساب"
+        }
+      ]
+    },
+    {
+      "id": "productivity",
+      "name": "إنتاجية",
+      "items": [
+        {
+          "name": "Notion",
+          "url": "https://www.notion.com",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Canva",
+          "url": "https://www.canva.com",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Figma",
+          "url": "https://www.figma.com",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Taskade",
+          "url": "https://www.taskade.com",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Otter",
+          "url": "https://otter.ai",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Fireflies",
+          "url": "https://fireflies.ai",
+          "note": "مجاني بحدود · محتاج حساب"
+        },
+        {
+          "name": "Descript",
+          "url": "https://www.descript.com",
+          "note": "مجاني بحدود · محتاج حساب"
+        }
+      ]
+    },
+    {
+      "id": "providers",
+      "name": "محلي / مزوّدين",
+      "items": [
+        {
+          "name": "Ollama",
+          "url": "https://ollama.com",
+          "note": "مجاني · بيشتغل على جهازك · من غير حساب"
+        },
+        {
+          "name": "LM Studio",
+          "url": "https://lmstudio.ai",
+          "note": "مجاني · بيشتغل على جهازك · من غير حساب"
+        },
+        {
+          "name": "Hugging Face",
+          "url": "https://huggingface.co",
+          "note": "مجاني · فيه API بمفتاح مجاني"
+        },
+        {
+          "name": "Groq",
+          "url": "https://groq.com",
+          "note": "مجاني بمفتاح API"
+        },
+        {
+          "name": "Together",
+          "url": "https://www.together.ai",
+          "note": "رصيد مجاني محدود · محتاج مفتاح API"
+        },
+        {
+          "name": "OpenRouter",
+          "url": "https://openrouter.ai",
+          "note": "موديلات :free بمفتاح API"
+        }
+      ]
+    }
+  ]
+}
