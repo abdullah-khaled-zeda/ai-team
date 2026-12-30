@@ -8,17 +8,20 @@
     {
      "name": "ChatGPT",
      "url": "https://chatgpt.com",
-     "paid": false
+     "paid": false,
+     "provider": "openai"
     },
     {
      "name": "Claude",
      "url": "https://claude.ai",
-     "paid": false
+     "paid": false,
+     "provider": "anthropic"
     },
     {
      "name": "Gemini",
      "url": "https://gemini.google.com",
-     "paid": false
+     "paid": false,
+     "provider": "gemini"
     },
     {
      "name": "Copilot",
@@ -28,7 +31,8 @@
     {
      "name": "Perplexity",
      "url": "https://www.perplexity.ai",
-     "paid": false
+     "paid": false,
+     "provider": "perplexity"
     },
     {
      "name": "HuggingChat",
@@ -109,7 +113,8 @@
     {
      "name": "Stable Diffusion",
      "url": "https://stability.ai",
-     "paid": false
+     "paid": false,
+     "provider": "stability"
     },
     {
      "name": "Midjourney",
@@ -129,7 +134,8 @@
     {
      "name": "Ideogram",
      "url": "https://ideogram.ai",
-     "paid": false
+     "paid": false,
+     "provider": "ideogram"
     },
     {
      "name": "Craiyon",
@@ -144,7 +150,8 @@
     {
      "name": "Recraft",
      "url": "https://www.recraft.ai",
-     "paid": false
+     "paid": false,
+     "provider": "recraft"
     },
     {
      "name": "Krea",
@@ -260,17 +267,20 @@
     {
      "name": "Runway",
      "url": "https://runway.com",
-     "paid": false
+     "paid": false,
+     "provider": "runway"
     },
     {
      "name": "Pika",
      "url": "https://pika.art",
-     "paid": false
+     "paid": false,
+     "provider": "pika"
     },
     {
      "name": "Luma",
      "url": "https://lumalabs.ai",
-     "paid": false
+     "paid": false,
+     "provider": "luma"
     },
     {
      "name": "Sora",
@@ -320,7 +330,8 @@
     {
      "name": "HeyGen",
      "url": "https://www.heygen.com",
-     "paid": false
+     "paid": false,
+     "provider": "heygen"
     },
     {
      "name": "Synthesia",
@@ -330,7 +341,8 @@
     {
      "name": "D-ID",
      "url": "https://www.d-id.com",
-     "paid": true
+     "paid": true,
+     "provider": "did"
     },
     {
      "name": "DeepBrain AI",
@@ -345,7 +357,8 @@
     {
      "name": "Tavus",
      "url": "https://www.tavus.io",
-     "paid": true
+     "paid": true,
+     "provider": "tavus"
     },
     {
      "name": "Argil",
@@ -396,7 +409,8 @@
     {
      "name": "ElevenLabs",
      "url": "https://elevenlabs.io",
-     "paid": false
+     "paid": false,
+     "provider": "elevenlabs"
     },
     {
      "name": "Mubert",
@@ -573,7 +587,8 @@
     {
      "name": "DeepL",
      "url": "https://www.deepl.com",
-     "paid": false
+     "paid": false,
+     "provider": "deepl"
     },
     {
      "name": "Readwise Reader",
@@ -589,7 +604,8 @@
     {
      "name": "Perplexity",
      "url": "https://www.perplexity.ai",
-     "paid": false
+     "paid": false,
+     "provider": "perplexity"
     },
     {
      "name": "Elicit",
@@ -1259,22 +1275,26 @@
     {
      "name": "Hugging Face",
      "url": "https://huggingface.co",
-     "paid": false
+     "paid": false,
+     "provider": "huggingface"
     },
     {
      "name": "Groq",
      "url": "https://groq.com",
-     "paid": false
+     "paid": false,
+     "provider": "groq"
     },
     {
      "name": "Together",
      "url": "https://www.together.ai",
-     "paid": false
+     "paid": false,
+     "provider": "together"
     },
     {
      "name": "OpenRouter",
      "url": "https://openrouter.ai",
-     "paid": false
+     "paid": false,
+     "provider": "openrouter"
     }
    ]
   },
