@@ -329,3 +329,5 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:rgba(25
 .test-out{font-size:.76rem;margin-top:6px;min-height:1em}
 .test-out.ok{color:#a7f3d0}
 .test-out.bad{color:#fca5a5}
+.key-banner{margin-bottom:10px}
+.key-banner button{width:100%;min-height:52px;border-radius:14px;border:1px solid rgba(251,191,36,.5);background:rgba(251,191,36,.12);color:#fde68a;font:inherit;font-weight:800;cursor:pointer}
