@@ -1,11 +1,14 @@
 /* service worker — تخزين محلي للصفحة عشان تشتغل أوفلاين */
-var CACHE = 'team-v11';
+var CACHE = 'team-v12';
 var SHELL = [
   './',
   './index.html',
+  './styles.css?v=12',
   './styles.css',
+  './app.js?v=12',
   './app.js',
   './manifest.webmanifest',
+  './sites.json?v=12',
   './sites.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -65,7 +68,7 @@ self.addEventListener('fetch', function (e) {
       }
       return res;
     }).catch(function () {
-      return caches.match(req).then(function (r) { return r || caches.match('./index.html'); });
+      return caches.match(req, { ignoreSearch: true }).then(function (r) { return r || caches.match('./index.html'); });
     })
   );
 });
