@@ -252,3 +252,14 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:rgba(25
 .agent.user-msg .agent-body{font-weight:600}
 .followup{position:relative}
 .followup textarea{min-height:76px}
+.agent.kimi{--c:#c084fc}
+.chip.kimi{border-color:rgba(192,132,252,.45);color:#e9d5ff}
+.modelsel{width:100%;margin-top:10px;background:#0b1a29;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:.88rem}
+.catalog{margin-top:10px;font-size:.85rem;color:#c7d8e6}
+.cat-head{font-weight:800;margin-top:10px;color:#cfe9f5}
+.cat-note{font-weight:400;color:var(--muted);font-size:.78rem}
+.cat-list{margin:6px 0 0;padding-inline-start:18px}
+.cat-list li{margin-bottom:4px;word-break:break-all}
+.paid summary{cursor:pointer;font-weight:700;font-size:.9rem;color:#fca5a5}
+.paid ul{margin:12px 0 0;padding-inline-start:18px;font-size:.88rem;color:#c7d8e6}
+.paid li{margin-bottom:6px}
