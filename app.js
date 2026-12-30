@@ -115,7 +115,7 @@
   function geminiOnce(model, key, sys, user, maxTokens, withThinking) {
     var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
     var gen = { temperature: 0.85, topP: 0.95, maxOutputTokens: maxTokens || 1200 };
-    if (withThinking && /flash|lite/.test(model)) gen.thinkingConfig = { thinkingBudget: 0 };
+    if (withThinking && /^gemini-2\.5/.test(model) && /flash|lite/.test(model)) gen.thinkingConfig = { thinkingBudget: 0 };
     var payload = {
       systemInstruction: { parts: [{ text: sys }] },
       contents: [{ role: 'user', parts: [{ text: user }] }],
@@ -174,7 +174,7 @@
       return geminiOnce(model, key, sys, user, maxTokens, true).catch(function (err) {
         var modelIssue = err.status === 404 || (err.status === 400 && /model|no longer available|not found|supported/i.test(err.message || ''));
         if (modelIssue) return step();
-        if (err.status === 400 && /thinking/i.test(err.message || '')) return geminiOnce(model, key, sys, user, maxTokens, false);
+        if (err.status === 400 && withThinking && /^gemini-2\.5/.test(model)) return geminiOnce(model, key, sys, user, maxTokens, false);
         throw err;
       }).then(function (text) {
         try { localStorage.setItem(LS.model('gemini'), model); } catch (e) {}
