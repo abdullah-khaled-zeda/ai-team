@@ -942,10 +942,66 @@
     return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   }
 
+  /* ---------------- دليل المواقع ---------------- */
+  var SITES = null;
+
+  async function loadSites() {
+    try {
+      var r = await fetch('./sites.json');
+      if (!r.ok) throw new Error('bad');
+      SITES = await r.json();
+      try { localStorage.setItem('team.sites', JSON.stringify(SITES)); } catch (e) {}
+    } catch (e) {
+      try { SITES = JSON.parse(localStorage.getItem('team.sites')); } catch (e2) { SITES = null; }
+    }
+    renderTabs();
+  }
+
+  function renderTabs() {
+    var nav = $('tabs');
+    if (!nav) return;
+    var html = '<button class="tab on" data-cat="team" type="button">الفريق الشغال</button>';
+    if (SITES && SITES.categories) {
+      SITES.categories.forEach(function (c) {
+        html += '<button class="tab" data-cat="' + esc(c.id) + '" type="button">' + esc(c.name) + '</button>';
+      });
+    }
+    nav.innerHTML = html;
+    Array.prototype.forEach.call(nav.querySelectorAll('.tab'), function (b) {
+      b.addEventListener('click', function () { showCategory(b.getAttribute('data-cat')); });
+    });
+  }
+
+  function showCategory(id) {
+    var nav = $('tabs');
+    Array.prototype.forEach.call(nav.querySelectorAll('.tab'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-cat') === id);
+    });
+    var team = $('panelTeam'), dir = $('panelDir');
+    if (id === 'team' || !SITES) { team.hidden = false; dir.hidden = true; window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    var cat = SITES.categories.filter(function (c) { return c.id === id; })[0];
+    if (!cat) { team.hidden = false; dir.hidden = true; return; }
+    team.hidden = true; dir.hidden = false;
+    var total = SITES.categories.reduce(function (n, c) { return n + c.items.length; }, 0);
+    var html = '<p class="dir-head">' + cat.items.length + ' موقع في قسم «' + esc(cat.name) + '» · الإجمالي ' + total + ' موقع في ' + SITES.categories.length + ' أقسام — كل زرار بيفتح الموقع الرسمي في تاب جديد</p>';
+    cat.items.forEach(function (it) {
+      var paid = /مدفوع/.test(it.note);
+      var free = !paid && /مجاني/.test(it.note);
+      var tag = paid ? '<span class="site-tag paid">مدفوع</span>' : free ? '<span class="site-tag free">مجاني</span>' : '';
+      html += '<a class="site" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="site-main"><span class="site-name">' + esc(it.name) + tag + '</span>' +
+        '<span class="site-note">' + esc(it.note) + '</span></span>' +
+        '<span class="site-go" aria-hidden="true">↗</span></a>';
+    });
+    dir.innerHTML = html;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   /* ---------------- الإقلاع ---------------- */
   updateBadges();
   elKeyHint.hidden = anyTextProvider();
   updateOnline();
+  loadSites();
 
   var saved = loadState();
   if (saved && saved.blocks && saved.blocks.length) {
