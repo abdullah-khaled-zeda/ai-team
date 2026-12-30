@@ -325,8 +325,7 @@
   var elSheet = $('sheet'), elModelInfo = $('modelInfo');
   var elInstallHint = $('installHint'), elInstallBtn = $('btnInstall');
   var elOffline = $('offlineBar');
-  var elFollow = $('followup'), elMsg = $('msg');
-  var elDebate = $('btnDebate'), elSum = $('btnSummarize'), elSend = $('btnSend');
+  var elMsg = $('msg'), elSend = $('btnSend'), elStop = $('btnStop');
   var busy = false;
 
   var state = { request: '', blocks: [], rounds: 0 };
@@ -372,403 +371,279 @@
     return null;
   }
 
-  /* ---------------- رسم ---------------- */
+  /* ---------------- الشات ---------------- */
+  var chatEl = $('chat'), membersEl = $('members');
+  var chat = { messages: [], running: false, stopped: false, typing: null };
+  var LS_CHAT = 'team.chat.v1';
+
+  function uid() { return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function saveChat() { try { localStorage.setItem(LS_CHAT, JSON.stringify(chat.messages)); } catch (e) {} }
+  function loadChat() {
+    try { var r = localStorage.getItem(LS_CHAT); var a = r ? JSON.parse(r) : null; return a && a.length ? a : []; } catch (e) { return []; }
+  }
   function agentMeta(id) {
     if (id === 'sum') return SUMMARY_AGENT;
+    if (id === 'instinct') return INSTINCT;
     return AGENTS.filter(function (a) { return a.id === id; })[0] || null;
   }
-
-  function cardShell(agent) {
-    var card = document.createElement('article');
-    card.className = 'agent ' + agent.cls;
-    card.dataset.agent = agent.id;
-    card.innerHTML =
-      '<div class="agent-head">' +
-        '<div class="avatar" aria-hidden="true">' + agent.emoji + '</div>' +
-        '<div class="agent-titles"><div class="agent-name">' + esc(agent.name) + '</div>' +
-        '<div class="agent-role">' + esc(agent.role || '') + '</div></div>' +
-        '<span class="tag" hidden></span>' +
-      '</div>' +
-      '<div class="agent-body loading">بيشتغل<span class="dots"></span></div>' +
-      '<div class="agent-foot" hidden></div>';
-    return card;
+  function timeOf(ts) {
+    try { return new Date(ts).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
   }
 
-  function setTag(card, label, on) {
-    var tag = card.querySelector('.tag');
-    if (!label) { tag.hidden = true; return; }
-    tag.textContent = label;
-    tag.hidden = false;
-    tag.className = 'tag' + (on ? ' on' : '');
-  }
-
-  function fillCard(card, text, provider, model) {
-    var body = card.querySelector('.agent-body');
-    body.classList.remove('loading');
-    body.textContent = text;
-    if (provider) {
-      var plabel = PROVIDERS[provider] ? PROVIDERS[provider].label : provider;
-      setTag(card, plabel + (model ? ' · ' + model.replace(/:free$/, ' (مجاني)') : ''), true);
-    }
-    var foot = card.querySelector('.agent-foot');
-    foot.hidden = false;
-    foot.innerHTML = '';
-    var btn = document.createElement('button');
-    btn.className = 'mini'; btn.type = 'button'; btn.textContent = 'نسخ';
-    btn.addEventListener('click', function () {
-      copy(text).then(function () { btn.textContent = 'اتنسخ ✓'; setTimeout(function () { btn.textContent = 'نسخ'; }, 1600); },
-                       function () { btn.textContent = 'مقدرتش أنسخ'; });
+  function renderMembers() {
+    if (!membersEl) return;
+    var html = '<span class="members-label">في الجروب:</span>';
+    AGENTS.forEach(function (a) {
+      html += '<span class="member" title="' + esc(a.name) + '">' + a.emoji + '</span>';
     });
-    foot.appendChild(btn);
+    html += '<span class="member instinct" title="Instinct — عبدالله">⚡</span>';
+    membersEl.innerHTML = html;
   }
 
-  function noteCard(card, note, tagLabel) {
-    var body = card.querySelector('.agent-body');
-    body.classList.remove('loading');
-    body.textContent = note;
-    if (tagLabel) setTag(card, tagLabel, false);
-  }
-
-  function addImage(card, url, prompt) {
-    var wrap = document.createElement('div');
-    wrap.className = 'imgwrap';
-    var skeleton = document.createElement('div');
-    skeleton.className = 'imgskeleton';
-    skeleton.textContent = 'الصورة بتتولد…';
-    var img = document.createElement('img');
-    img.alt = prompt.slice(0, 120);
-    img.loading = 'lazy';
-    img.addEventListener('load', function () { skeleton.remove(); img.classList.add('shown'); });
-    img.addEventListener('error', function () { skeleton.textContent = 'الصورة مظبطتش تتحمل. اضغط «جرّب تاني» تحت.'; });
-    img.src = url;
-    wrap.appendChild(skeleton); wrap.appendChild(img);
-    card.insertBefore(wrap, card.querySelector('.agent-foot'));
-    var foot = card.querySelector('.agent-foot');
-    foot.hidden = false;
-    foot.innerHTML = '';
-    var open = document.createElement('button');
-    open.className = 'mini'; open.type = 'button'; open.textContent = 'افتح الصورة';
-    open.addEventListener('click', function () { window.open(url, '_blank', 'noopener'); });
-    var retry = document.createElement('button');
-    retry.className = 'mini'; retry.type = 'button'; retry.textContent = 'جرّب تاني';
-    retry.addEventListener('click', function () { img.src = imageUrl(prompt, 768, 768, Math.floor(Math.random() * 99999)); });
-    var cp = document.createElement('button');
-    cp.className = 'mini'; cp.type = 'button'; cp.textContent = 'نسخ الوصف';
-    cp.addEventListener('click', function () { copy(prompt).then(function () { cp.textContent = 'اتنسخ ✓'; setTimeout(function () { cp.textContent = 'نسخ الوصف'; }, 1600); }); });
-    foot.appendChild(open); foot.appendChild(retry); foot.appendChild(cp);
-  }
-
-  function roundHead(n) {
-    var h = document.createElement('div');
-    h.className = 'round-head';
-    var label = n === 1 ? 'الجولة ١ — كل واحد بيقول فكرته' : 'الجولة ' + n + ' — نقاش: كل واحد بيرد على زمايله';
-    h.innerHTML = '<span>' + esc(label) + '</span>';
-    return h;
-  }
-
-  function userBlock(b) {
+  function msgNode(m) {
     var el = document.createElement('article');
-    el.className = 'agent user-msg';
-    el.innerHTML =
-      '<div class="agent-head">' +
-        '<div class="avatar" aria-hidden="true">🙋‍♂️</div>' +
-        '<div class="agent-titles"><div class="agent-name">أنت</div>' +
-        '<div class="agent-role">رسالة من المستخدم للفريق</div></div>' +
-        '<span class="tag on">أنت</span>' +
-      '</div>' +
-      '<div class="agent-body"></div>';
-    el.querySelector('.agent-body').textContent = b.text;
+    var isUser = m.role === 'user';
+    var isPlan = m.role === 'plan';
+    var isInst = m.role === 'instinct';
+    var meta = agentMeta(m.agentId);
+    var cls = isUser ? 'msg user' : isPlan ? 'msg plan' : isInst ? 'msg instinct' : 'msg agent ' + (meta ? meta.cls : '');
+    el.className = cls;
+    el.dataset.id = m.id;
+
+    var head = '';
+    if (isUser) {
+      head = '<div class="msg-head"><span class="msg-av">🙋‍♂️</span><span class="msg-name">أنت</span><span class="msg-time">' + timeOf(m.ts) + '</span></div>';
+    } else if (isPlan) {
+      head = '<div class="msg-head"><span class="msg-av">✅</span><span class="msg-name">مدير المشروع — الخطة</span><span class="msg-time">' + timeOf(m.ts) + '</span></div>';
+    } else if (isInst) {
+      head = '<div class="msg-head"><span class="msg-av">⚡</span><span class="msg-name">Instinct — عبدالله</span><span class="msg-time">' + timeOf(m.ts) + '</span></div>';
+    } else if (meta) {
+      var tag = m.provider ? (PROVIDERS[m.provider] ? PROVIDERS[m.provider].label : m.provider) + (m.model ? ' · ' + m.model.replace(/:free$/, ' (مجاني)') : '') : '';
+      head = '<div class="msg-head"><span class="msg-av">' + meta.emoji + '</span><span class="msg-name">' + esc(meta.name) + '</span>' +
+        (tag ? '<span class="msg-tag">' + esc(tag) + '</span>' : '') +
+        '<span class="msg-time">' + timeOf(m.ts) + '</span></div>';
+    }
+    var body = '<div class="msg-body"></div>';
+    el.innerHTML = head + body +
+      '<div class="msg-actions">' +
+        (isInst ? '<button class="mini act-copy" type="button">كمّل معايا</button>' : '<button class="mini act-copy" type="button">نسخ</button>') +
+        (isInst ? '' : '<button class="mini act-del" type="button">امسح</button>') +
+      '</div>';
+    el.querySelector('.msg-body').textContent = m.text || '';
+
+    if (m.imgUrl) {
+      var wrap = document.createElement('div');
+      wrap.className = 'imgwrap';
+      var sk = document.createElement('div');
+      sk.className = 'imgskeleton'; sk.textContent = 'الصورة بتتولد…';
+      var img = document.createElement('img');
+      img.alt = (m.imgPrompt || '').slice(0, 100);
+      img.loading = 'lazy';
+      img.addEventListener('load', function () { sk.remove(); img.classList.add('shown'); });
+      img.addEventListener('error', function () { sk.textContent = 'الصورة مظبطتش تتحمل.'; });
+      img.src = m.imgUrl;
+      wrap.appendChild(sk); wrap.appendChild(img);
+      el.insertBefore(wrap, el.querySelector('.msg-actions'));
+    }
+
+    var cp = el.querySelector('.act-copy');
+    cp.addEventListener('click', function () {
+      var text = isInst ? instinctPayload() : (m.text || '');
+      copy(text).then(function () { cp.textContent = 'اتنسخ ✓'; setTimeout(function () { cp.textContent = isInst ? 'كمّل معايا' : 'نسخ'; }, 1600); },
+                       function () { cp.textContent = 'مقدرتش'; });
+    });
+    var del = el.querySelector('.act-del');
+    if (del) del.addEventListener('click', function () {
+      chat.messages = chat.messages.filter(function (x) { return x.id !== m.id; });
+      saveChat(); renderChat();
+    });
     return el;
   }
 
-  function renderFeed() {
-    elFeed.innerHTML = '';
-    var lastRound = 0;
-    state.blocks.forEach(function (b) {
-      if (b.kind === 'user') { elFeed.appendChild(userBlock(b)); return; }
-      if (b.kind === 'summary') {
-        var sumCard = cardShell(SUMMARY_AGENT);
-        if (b.pending) { /* loading shell */ }
-        else if (b.error) noteCard(sumCard, b.note || 'حصل خطأ', 'خطأ');
-        else fillCard(sumCard, b.text, b.provider, b.model);
-        elFeed.appendChild(sumCard);
-        return;
-      }
-      if (b.round !== lastRound) { lastRound = b.round; elFeed.appendChild(roundHead(b.round)); }
-      var meta = agentMeta(b.agentId);
-      if (!meta) return;
-      var card = cardShell(meta);
-      if (b.pending) { /* keep loading */ }
-      else if (b.disabled) noteCard(card, b.note || 'مش مفعّل', 'مش مفعّل');
-      else if (b.error) noteCard(card, b.note || 'حصل خطأ', 'خطأ');
-      else fillCard(card, b.text || '', b.provider, b.model);
-      if (b.imgUrl && !b.pending) addImage(card, b.imgUrl, b.imgPrompt || '');
-      elFeed.appendChild(card);
-    });
-    renderInstinctCard();
-    elFollow.hidden = !state.blocks.length;
+  function typingNode(agent) {
+    var el = document.createElement('article');
+    el.className = 'msg agent typing ' + (agent.cls || '');
+    el.innerHTML = '<div class="msg-head"><span class="msg-av">' + agent.emoji + '</span>' +
+      '<span class="msg-name">' + esc(agent.name) + '</span><span class="msg-tag">بيكتب…</span></div>' +
+      '<div class="msg-body dots">…</div>';
+    return el;
   }
 
-  function scrollToLast() {
-    var last = elFeed.lastElementChild;
-    if (last) last.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  function instinctMessage() {
+    return {
+      id: 'instinct-member', role: 'instinct', agentId: 'instinct', ts: Date.now(),
+      text: 'أنا معاك في الجروب. الفريق ده بيخطط ويناقش — وأنا اللي بنفّذ: أبني، أنشر، أختبر، وأشتغل على ملفاتك وحساباتك. اضغط «كمّل معايا» وأنسخ لك الطلب + ملخص الفريق، والصقه في شات Instinct وأنا أكمّل.'
+    };
   }
 
-  /* ---------------- كارت Instinct ---------------- */
-  function digest(text, maxLines) {
-    var lines = String(text || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean).slice(0, maxLines || 3);
-    var out = lines.join('\n');
+  function renderChat() {
+    if (!chatEl) return;
+    chatEl.innerHTML = '';
+    if (!chat.messages.length) {
+      var empty = document.createElement('div');
+      empty.className = 'chat-empty';
+      empty.textContent = 'الجروب فاضي. اكتب طلبك تحت وأول ما تبعته، كل المساعدين هيردوا واحد ورا التاني.';
+      chatEl.appendChild(empty);
+    }
+    chat.messages.forEach(function (m) { chatEl.appendChild(msgNode(m)); });
+    if (chat.running && chat.typing) chatEl.appendChild(typingNode(chat.typing));
+    chatEl.appendChild(msgNode(instinctMessage()));
+    scrollBottom();
+  }
+
+  function scrollBottom() { try { chatEl.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' }); } catch (e) {} }
+
+  function digest(text, lines) {
+    var arr = String(text || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean).slice(0, lines || 3);
+    var out = arr.join('\n');
     return out.length > 240 ? out.slice(0, 240) + '…' : out;
   }
 
   function instinctPayload() {
     var parts = [];
-    if (state.request) parts.push('طلبى:\n"""\n' + state.request + '\n"""');
-    var um = state.blocks.filter(function (b) { return b.kind === 'user'; });
-    if (um.length) parts.push('كلامى للفريق:\n' + um.map(function (b) { return '— ' + b.text; }).join('\n'));
-    var agents = state.blocks.filter(function (b) { return b.kind === 'agent' && b.text; });
-    if (agents.length) parts.push('دى ردود الفريق:\n' + agents.map(function (b) { return '— ' + b.name + ':\n' + digest(b.text); }).join('\n\n'));
-    var sum = state.blocks.filter(function (b) { return b.kind === 'summary' && b.text; })[0];
-    if (sum) parts.push('الخطة النهائية:\n' + digest(sum.text, 8));
-    var imgs = state.blocks.filter(function (b) { return b.imgUrl; });
-    if (imgs.length) parts.push('فيه ' + imgs.length + ' صورة متولّدة على الصفحة.');
+    var firstUser = chat.messages.filter(function (m) { return m.role === 'user'; })[0];
+    if (firstUser) parts.push('طلبى:\n"""\n' + firstUser.text + '\n"""');
+    var others = chat.messages.filter(function (m) { return m.role === 'user' && m.id !== firstUser.id; });
+    if (others.length) parts.push('كلامى كمان:\n' + others.map(function (m) { return '— ' + m.text; }).join('\n'));
+    var agents = chat.messages.filter(function (m) { return m.role === 'agent' && m.text; });
+    if (agents.length) {
+      parts.push('دى ردود الفريق:\n' + agents.map(function (m) {
+        var meta = agentMeta(m.agentId);
+        return '— ' + (meta ? meta.name : 'مساعد') + ':\n' + digest(m.text);
+      }).join('\n\n'));
+    }
+    var plan = chat.messages.filter(function (m) { return m.role === 'plan' && m.text; })[0];
+    if (plan) parts.push('الخطة النهائية:\n' + digest(plan.text, 8));
+    var imgs = chat.messages.filter(function (m) { return m.imgUrl; });
+    if (imgs.length) parts.push('فيه ' + imgs.length + ' صورة متولّدة في الجروب.');
     parts.push('كمّل من عندهم ونفّذ الطلب فعلًا، وارجعلي بالنتيجة.');
     return parts.join('\n\n');
   }
 
-  function renderInstinctCard() {
-    var card = document.createElement('article');
-    card.className = 'agent instinct';
-    card.innerHTML =
-      '<div class="agent-head">' +
-        '<div class="avatar" aria-hidden="true">' + INSTINCT.emoji + '</div>' +
-        '<div class="agent-titles"><div class="agent-name">' + esc(INSTINCT.name) + '</div>' +
-        '<div class="agent-role">' + esc(INSTINCT.role) + '</div></div>' +
-        '<span class="tag on">معاك</span>' +
-      '</div>' +
-      '<div class="agent-body">الفريق ده بيخطط ويناقش ويرد. أنا اللي بنفّذ: أبني، أنشر، أختبر، وأشتغل على ملفاتك وحساباتك — من شات Instinct.</div>' +
-      '<div class="agent-foot"><button class="btn primary" type="button">انسخ الطلب وابعته ليّ</button></div>' +
-      '<p class="hint">الصق الطلب في شات Instinct وأنا أعمله وأرجعلك بالنتيجة.</p>';
-    var btn = card.querySelector('button');
-    btn.addEventListener('click', function () {
-      copy(instinctPayload()).then(function () {
-        btn.textContent = 'اتنسخ ✓ الصقه في شات Instinct';
-        setTimeout(function () { btn.textContent = 'انسخ الطلب وابعته ليّ'; }, 2600);
-      }, function () { showAlert('المتصفح منع النسخ. اضغط مطوّل على النص وانسخه يدوي.'); });
-    });
-    elFeed.appendChild(card);
+  /* ---------------- المحرك ---------------- */
+  function transcript(limit) {
+    var list = chat.messages.filter(function (m) { return m.text && m.role !== 'instinct'; }).slice(-(limit || 14));
+    return list.map(function (m) {
+      var who = m.role === 'user' ? 'أنت' : m.role === 'plan' ? 'مدير المشروع (الخطة)' : (agentMeta(m.agentId) ? agentMeta(m.agentId).name : 'مساعد');
+      return '— ' + who + ':\n' + String(m.text).slice(0, 600);
+    }).join('\n\n');
   }
 
-  /* ---------------- بناء البرومبتات ---------------- */
-  function fmtBlocks(list, cap) {
-    return list.map(function (b) { return '— ' + b.name + ':\n' + String(b.text || '').slice(0, cap || 700); }).join('\n\n');
-  }
-  function userMsgs() {
-    return state.blocks.filter(function (b) { return b.kind === 'user'; }).map(function (b) { return '— ' + b.text; }).join('\n');
-  }
-  function agentBlocks(round, onlyDone) {
-    return state.blocks.filter(function (b) {
-      return b.kind === 'agent' && b.round === round && (!onlyDone || (b.text && !b.pending));
-    });
+  function groupPrompt(agent) {
+    return 'دي محادثة جروب فيها المستخدم ومساعدين تانيين:\n\n' + transcript(14) + '\n\n' +
+      'دورك انت (' + agent.name + ' — ' + agent.role + '): ' + agent.task + '\n' +
+      'اكتب رسالتك في الجروب زي ما بتكلم زمايلك: ابنِ على آخر كلام، علّق على اللي قاله غيرك بالاسم لو مهم، وضيف الجديد اللي شايفه. لو الكلام خلص ومفيش جديد مفيد، قول سطرين بس.';
   }
 
-  function ideasPrompt(agent) {
-    var um = userMsgs();
-    var prior = agentBlocks(1, true);
-    return 'طلب المستخدم:\n"""\n' + state.request + '\n"""\n\n' +
-      (um ? 'رسايل المستخدم للفريق:\n' + um + '\n\n' : '') +
-      (prior.length ? 'اللي زمايلك قالوه قبلك في نفس الجولة:\n' + fmtBlocks(prior, 700) + '\n\n' : '') +
-      'دورك انت (' + agent.name + '): ' + agent.task + '\n\n' + COMMON;
+  var PLAN_SYSTEM = 'انت مدير المشروع اللي بيقفل النقاش. اقرا المحادثة كلها واكتب في الجروب خطة واحدة بالشكل ده بالظبط: «الهدف:» سطر. «الخطوات:» خطوات مرقّمة وكل خطوة جنبها المسؤول بين قوسين. «مين عمل ايه:» سطر قصير لكل مساعد شارك. «محتاج قرار منك:» ٢–٤ أسئلة مباشرة. عربي مصري واضح، ١٥٠–٢٥٠ كلمة، مفيش كلام تاني.';
+
+  function needText(order) {
+    return order.filter(function (p) { return PROVIDERS[p].needsKey; }).map(function (p) { return PROVIDERS[p].label; }).join(' / ');
   }
 
-  function debatePrompt(agent) {
-    var um = userMsgs();
-    var ideas = agentBlocks(1, true);
-    var debate = state.blocks.filter(function (b) {
-      return b.kind === 'agent' && b.round > 1 && b.round < state.rounds && b.text;
-    });
-    return 'طلب المستخدم:\n"""\n' + state.request + '\n"""\n\n' +
-      (um ? 'رسايل المستخدم للفريق:\n' + um + '\n\n' : '') +
-      'الجولة الأولى (الأفكار):\n' + fmtBlocks(ideas, 550) + '\n\n' +
-      (debate.length ? 'النقاش لحد دلوقتي:\n' + fmtBlocks(debate, 450) + '\n\n' : '') +
-      'دورك انت (' + agent.name + '): ده نقاش مع الفريق مش كلام لوحدك. اقرا كلام زمايلك وردّ في ٨٠–١٤٠ كلمة. ابدأ ردك بـ «ردًا على [اسم الزميل]:» وحدد بوضوح: موافق على ايه، معترض على ايه، وتضيف ايه جديد. متكررش فكرتك القديمة بنفس الكلام.\n\n' + COMMON;
+  function pushMsg(m) {
+    m.id = m.id || uid();
+    m.ts = m.ts || Date.now();
+    chat.messages.push(m);
+    saveChat();
+    return m;
   }
 
-  function summaryPrompt() {
-    var ideas = agentBlocks(1, true);
-    var debate = state.blocks.filter(function (b) { return b.kind === 'agent' && b.round > 1 && b.text; });
-    var um = userMsgs();
-    return 'طلب المستخدم:\n"""\n' + state.request + '\n"""\n\n' +
-      (um ? 'رسايل المستخدم للفريق:\n' + um + '\n\n' : '') +
-      'الأفكار:\n' + fmtBlocks(ideas, 600) + '\n\n' +
-      (debate.length ? 'النقاش:\n' + fmtBlocks(debate, 500) + '\n\n' : '') +
-      'دورك: اطلع الملخص النهائي بالشكل المطلوب (الهدف / الخطوات / مين عمل ايه / محتاج قرار منك).';
-  }
-
-  /* ---------------- التشغيل ---------------- */
-  function setBusy(on, label) {
-    busy = on;
-    elRun.disabled = on;
-    elDebate.disabled = on;
-    elSum.disabled = on;
+  function setRunning(on) {
+    chat.running = on;
     elSend.disabled = on;
-    if (on) { elRun.textContent = label || 'الفريق شغال…'; }
+    elStop.hidden = !on;
+    elClear.hidden = !chat.messages.length;
+    elSend.textContent = on ? 'الفريق بيرد…' : 'ابعت للفريق';
+    setProgress(on ? 'الفريق بيرد…' : '');
   }
 
-  async function runAgentBlock(agent, round, prompt, maxTokens) {
-    var block = { kind: 'agent', agentId: agent.id, name: agent.name, role: agent.role, round: round, text: '', pending: true };
-    state.blocks.push(block);
-    renderFeed(); scrollToLast();
-
-    var provider = firstProvider(agent.order);
-    if (!provider) {
-      var need = agent.order.filter(function (p) { return PROVIDERS[p].needsKey; }).map(function (p) { return PROVIDERS[p].label; }).join(' / ');
-      block.pending = false; block.disabled = true;
-      block.note = 'مش مفعّل — ضيف مفتاح ' + need + ' من الإعدادات وهيشتغل.';
-      saveState(); renderFeed();
-      return null;
-    }
-    try {
-      var res = await callWithProviders(agent.order, agent.system, prompt, maxTokens, agent.models);
-      block.pending = false; block.text = res.text; block.provider = res.provider; block.model = res.model;
-      saveState(); renderFeed(); scrollToLast();
-      return block;
-    } catch (err) {
-      block.pending = false; block.error = true; block.note = arabicError(err);
-      saveState(); renderFeed(); scrollToLast();
-      return null;
-    }
-  }
-
-  async function runImageAgent() {
-    var agent = AGENTS.filter(function (a) { return a.imageOnly; })[0];
-    var block = { kind: 'agent', agentId: agent.id, name: agent.name, role: agent.role, round: 1, text: '', pending: true };
-    state.blocks.push(block);
-    renderFeed(); scrollToLast();
-    var extra = agentBlocks(1, true).map(function (b) { return b.text; }).join(' ').slice(0, 700);
-    var prompt = await englishPrompt(state.request, extra);
-    if (!prompt) prompt = state.request;
-    var url = imageUrl(prompt, 768, 768, Math.floor(Math.random() * 99999));
-    block.pending = false;
-    block.text = 'الوصف اللي اتبنت عليه الصورة:\n' + prompt;
-    block.provider = 'pollinations';
-    block.imgUrl = url; block.imgPrompt = prompt;
-    saveState(); renderFeed(); scrollToLast();
-  }
-
-  async function runRound(kind) {
-    if (busy) return;
-    if (!anyTextProvider()) {
-      elKeyHint.hidden = false; openSheet();
-      showAlert('محتاج تضيف مفتاح واحد على الأقل (Gemini مجاني، أو Groq، أو OpenRouter).');
-      return;
-    }
-    showAlert('');
-    state.blocks = state.blocks.filter(function (b) { return b.kind !== 'summary'; });
-    setBusy(true, kind === 'ideas' ? 'الفريق شغال…' : 'بيناقشوا…');
-
-    if (kind === 'ideas') {
-      state.rounds = 1;
-      var texts = AGENTS.filter(function (a) { return !a.imageOnly; });
-      for (var i = 0; i < texts.length; i++) {
-        setProgress('الجولة ١ · ' + (i + 1) + ' من ' + texts.length + ' — ' + texts[i].name);
-        await runAgentBlock(texts[i], 1, ideasPrompt(texts[i]), 900);
-        if (texts[i].image) {
-          var blk = state.blocks[state.blocks.length - 1];
-          if (blk && blk.text) {
-            var m = /برومبت الصورة\s*:?\s*\n?([\s\S]{5,300})/.exec(blk.text);
-            var ip = m ? m[1].trim().split('\n')[0].replace(/^["'\s]+|["'\s]+$/g, '') : await englishPrompt(state.request, blk.text);
-            if (ip) {
-              blk.imgUrl = imageUrl(ip, 768, 768, Math.floor(Math.random() * 99999));
-              blk.imgPrompt = ip;
-              saveState(); renderFeed(); scrollToLast();
-            }
-          }
+  async function respondAll() {
+    chat.stopped = false;
+    setRunning(true);
+    for (var i = 0; i < AGENTS.length; i++) {
+      if (chat.stopped) break;
+      var agent = AGENTS[i];
+      if (!agent.imageOnly && !firstProvider(agent.order)) {
+        pushMsg({ role: 'agent', agentId: agent.id, text: 'مش مفعّل — محتاج مفتاح ' + needText(agent.order) + ' من الإعدادات.', muted: true });
+        renderChat();
+        continue;
+      }
+      chat.typing = agent;
+      setProgress(agent.name + ' بيكتب…');
+      renderChat();
+      try {
+        if (agent.imageOnly) {
+          var extra = chat.messages.filter(function (m) { return m.role === 'agent' && m.text; }).slice(-4).map(function (m) { return m.text; }).join(' ').slice(0, 700);
+          var pr = await englishPrompt(firstRequest(), extra);
+          if (!pr) pr = firstRequest();
+          pushMsg({ role: 'agent', agentId: agent.id, provider: 'pollinations', text: 'الصورة: ' + pr, imgUrl: imageUrl(pr, 768, 768, Math.floor(Math.random() * 99999)), imgPrompt: pr });
+        } else {
+          var res = await callWithProviders(agent.order, agent.system, groupPrompt(agent), 800, agent.models);
+          pushMsg({ role: 'agent', agentId: agent.id, text: res.text, provider: res.provider, model: res.model });
         }
+      } catch (err) {
+        pushMsg({ role: 'agent', agentId: agent.id, text: arabicError(err), error: true });
       }
-      setProgress('مولّد الصور بيشتغل…');
-      await runImageAgent();
-    } else {
-      state.rounds += 1;
-      var debaters = AGENTS.filter(function (a) { return !a.imageOnly; });
-      for (var j = 0; j < debaters.length; j++) {
-        setProgress('الجولة ' + state.rounds + ' · ' + (j + 1) + ' من ' + debaters.length + ' — ' + debaters[j].name + ' بيرد على الفريق');
-        await runAgentBlock(debaters[j], state.rounds, debatePrompt(debaters[j]), 700);
+      chat.typing = null;
+      saveChat(); renderChat();
+    }
+    chat.typing = null;
+    if (!chat.stopped) {
+      setProgress('مدير المشروع بيلخّص…');
+      try {
+        var pr2 = await callWithProviders(['gemini', 'groq', 'openrouter'], PLAN_SYSTEM,
+          'المحادثة:\n' + transcript(20) + '\n\nدورك: اكتب الخطة النهائية بالشكل المطلوب.', 1200);
+        pushMsg({ role: 'plan', agentId: 'sum', text: pr2.text, provider: pr2.provider, model: pr2.model });
+      } catch (err2) {
+        pushMsg({ role: 'plan', agentId: 'sum', text: arabicError(err2), error: true });
       }
+      saveChat(); renderChat();
     }
-
-    await runSummary();
-    setProgress('');
-    setBusy(false);
-    elRun.textContent = 'طلب جديد';
-    elClear.hidden = false;
-    if (state.blocks.some(function (b) { return b.error; })) {
-      showAlert('بعض المساعدين وقعوا — كل كارت مكتوب فيه السبب، والباقي كمّل.');
-    }
+    setRunning(false);
+    renderChat();
   }
 
-  async function runSummary() {
-    var existing = state.blocks.filter(function (b) { return b.kind === 'summary'; })[0];
-    var block = existing || { kind: 'summary', name: SUMMARY_AGENT.name };
-    block.pending = true; block.error = false; block.text = '';
-    if (!existing) state.blocks.push(block);
-    renderFeed(); scrollToLast();
-    var done = state.blocks.filter(function (b) { return b.kind === 'agent' && b.text; });
-    if (!done.length) {
-      block.pending = false; block.error = true; block.note = 'مفيش ردود ألخّصها — محتاج مفتاح شغال.';
-      saveState(); renderFeed();
-      return;
-    }
-    try {
-      var res = await callWithProviders(['gemini', 'groq', 'openrouter'], SUMMARY_SYSTEM, summaryPrompt(), 1300);
-      block.pending = false; block.text = res.text; block.provider = res.provider; block.model = res.model;
-    } catch (err) {
-      block.pending = false; block.error = true; block.note = arabicError(err);
-    }
-    saveState(); renderFeed(); scrollToLast();
+  function firstRequest() {
+    var u = chat.messages.filter(function (m) { return m.role === 'user'; })[0];
+    return u ? u.text : '';
   }
 
-  async function startSession() {
-    if (busy) return;
-    var request = (elReq.value || '').trim();
-    if (request.length < 4) {
-      showAlert('اكتب طلبك الأول — سطر واحد على الأقل عشان الفريق يشتغل عليه.');
-      elReq.focus();
-      return;
-    }
-    if (!anyTextProvider()) {
-      elKeyHint.hidden = false; openSheet();
-      showAlert('محتاج تضيف مفتاح واحد على الأقل (Gemini مجاني، أو Groq، أو OpenRouter).');
-      return;
-    }
-    state = { request: request, blocks: [], rounds: 0 };
-    elFollow.hidden = false;
-    elClear.hidden = true;
-    saveState();
-    renderFeed();
-    await runRound('ideas');
-  }
-
-  async function debate() {
-    if (busy || !state.blocks.length) return;
-    await runRound('debate');
-  }
-
-  async function summarize() {
-    if (busy || !state.blocks.length) return;
-    setBusy(true, 'بيلخّص…');
-    await runSummary();
-    setProgress('');
-    setBusy(false);
-  }
-
-  function sendUserMessage() {
+  async function sendMessage() {
+    if (chat.running) return;
     var t = (elMsg.value || '').trim();
     if (!t) { elMsg.focus(); return; }
-    state.blocks.push({ kind: 'user', text: t, round: state.rounds || 1, at: Date.now() });
-    elMsg.value = '';
-    saveState(); renderFeed(); scrollToLast();
+    if (!anyTextProvider()) {
+      elKeyHint.hidden = false; openSheet();
+      showAlert('محتاج تضيف مفتاح واحد على الأقل (Gemini مجاني، أو Groq، أو OpenRouter).');
+      return;
+    }
     showAlert('');
+    pushMsg({ role: 'user', text: t });
+    elMsg.value = '';
+    renderChat();
+    await respondAll();
+  }
+
+  function stopAll() {
+    chat.stopped = true;
+    setProgress('');
+    chat.typing = null;
+    setRunning(false);
+    renderChat();
+    showAlert('وقفت الفريق. تقدر تكتب حاجة تكمّل بيها أو تمسح الجلسة.');
+  }
+
+  function clearSession() {
+    chat.messages = [];
+    chat.typing = null;
+    chat.running = false;
+    saveChat();
+    setRunning(false);
+    renderChat();
+    showAlert('');
+    elMsg.value = '';
+    elMsg.focus();
   }
 
   /* ---------------- الإعدادات ---------------- */
@@ -838,33 +713,66 @@
     elKeyHint.hidden = anyTextProvider();
   }
 
-  /* ---------------- الأحداث ---------------- */
-  elRun.addEventListener('click', function () {
-    if (state.blocks.length && !busy) {
-      /* لو فيه جلسة، الزرار بيعمل طلب جديد */
-      state = { request: '', blocks: [], rounds: 0 };
-      saveState(); renderFeed();
-      elReq.value = ''; elReq.focus();
-      elRun.textContent = 'شغّل الفريق';
-      elClear.hidden = true;
-      return;
+  /* ---------------- دليل المواقع ---------------- */
+  var SITES = null;
+
+  async function loadSites() {
+    try {
+      var r = await fetch('./sites.json');
+      if (!r.ok) throw new Error('bad');
+      SITES = await r.json();
+      try { localStorage.setItem('team.sites', JSON.stringify(SITES)); } catch (e) {}
+    } catch (e) {
+      try { SITES = JSON.parse(localStorage.getItem('team.sites')); } catch (e2) { SITES = null; }
     }
-    startSession();
-  });
+    renderTabs();
+  }
 
-  elClear.addEventListener('click', function () {
-    state = { request: '', blocks: [], rounds: 0 };
-    saveState(); renderFeed();
-    elReq.value = ''; elMsg.value = '';
-    elClear.hidden = true;
-    elRun.textContent = 'شغّل الفريق';
-    showAlert('');
-    elReq.focus();
-  });
+  function renderTabs() {
+    var nav = $('tabs');
+    if (!nav) return;
+    var html = '<button class="tab on" data-cat="team" type="button">الفريق الشغال</button>';
+    if (SITES && SITES.categories) {
+      SITES.categories.forEach(function (c) {
+        html += '<button class="tab" data-cat="' + esc(c.id) + '" type="button">' + esc(c.name) + '</button>';
+      });
+    }
+    nav.innerHTML = html;
+    Array.prototype.forEach.call(nav.querySelectorAll('.tab'), function (b) {
+      b.addEventListener('click', function () { showCategory(b.getAttribute('data-cat')); });
+    });
+  }
 
-  elSend.addEventListener('click', sendUserMessage);
-  elDebate.addEventListener('click', debate);
-  elSum.addEventListener('click', summarize);
+  function showCategory(id) {
+    var nav = $('tabs');
+    Array.prototype.forEach.call(nav.querySelectorAll('.tab'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-cat') === id);
+    });
+    var team = $('panelTeam'), dir = $('panelDir');
+    if (id === 'team' || !SITES) { team.hidden = false; dir.hidden = true; window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    var cat = SITES.categories.filter(function (c) { return c.id === id; })[0];
+    if (!cat) { team.hidden = false; dir.hidden = true; return; }
+    team.hidden = true; dir.hidden = false;
+    var total = SITES.categories.reduce(function (n, c) { return n + c.items.length; }, 0);
+    var html = '<p class="dir-head">' + cat.items.length + ' أداة في «' + esc(cat.name) + '» · الإجمالي ' + total + ' أداة في ' + SITES.categories.length + ' أقسام. كل زرار بيفتح الموقع الرسمي في تاب جديد.</p>';
+    cat.items.forEach(function (it) {
+      var paid = /مدفوع/.test(it.note);
+      var free = !paid && /مجاني/.test(it.note);
+      var tag = paid ? '<span class="site-tag paid">مدفوع</span>' : free ? '<span class="site-tag free">مجاني</span>' : '';
+      html += '<a class="site" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="site-main"><span class="site-name">' + esc(it.name) + tag + '</span>' +
+        '<span class="site-note">' + esc(it.note) + '</span></span>' +
+        '<span class="site-go" aria-hidden="true">↗</span></a>';
+    });
+    html += '<p class="dir-foot">كلهم ليهم استخدام مجاني أو خطة مجانية.</p>';
+    dir.innerHTML = html;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------------- الأحداث ---------------- */
+  elSend.addEventListener('click', sendMessage);
+  elStop.addEventListener('click', stopAll);
+  elClear.addEventListener('click', clearSession);
 
   $('btnSettings').addEventListener('click', openSheet);
   $('btnOpenSetup').addEventListener('click', openSheet);
@@ -918,12 +826,10 @@
     showAlert('المفاتيح اتمسحت من الجهاز.');
   });
 
-  /* أوفلاين */
   function updateOnline() { elOffline.hidden = navigator.onLine !== false; }
   window.addEventListener('online', updateOnline);
   window.addEventListener('offline', updateOnline);
 
-  /* تثبيت */
   var deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault(); deferredPrompt = e; elInstallHint.hidden = false;
@@ -942,77 +848,15 @@
     return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   }
 
-  /* ---------------- دليل المواقع ---------------- */
-  var SITES = null;
-
-  async function loadSites() {
-    try {
-      var r = await fetch('./sites.json');
-      if (!r.ok) throw new Error('bad');
-      SITES = await r.json();
-      try { localStorage.setItem('team.sites', JSON.stringify(SITES)); } catch (e) {}
-    } catch (e) {
-      try { SITES = JSON.parse(localStorage.getItem('team.sites')); } catch (e2) { SITES = null; }
-    }
-    renderTabs();
-  }
-
-  function renderTabs() {
-    var nav = $('tabs');
-    if (!nav) return;
-    var html = '<button class="tab on" data-cat="team" type="button">الفريق الشغال</button>';
-    if (SITES && SITES.categories) {
-      SITES.categories.forEach(function (c) {
-        html += '<button class="tab" data-cat="' + esc(c.id) + '" type="button">' + esc(c.name) + '</button>';
-      });
-    }
-    nav.innerHTML = html;
-    Array.prototype.forEach.call(nav.querySelectorAll('.tab'), function (b) {
-      b.addEventListener('click', function () { showCategory(b.getAttribute('data-cat')); });
-    });
-  }
-
-  function showCategory(id) {
-    var nav = $('tabs');
-    Array.prototype.forEach.call(nav.querySelectorAll('.tab'), function (b) {
-      b.classList.toggle('on', b.getAttribute('data-cat') === id);
-    });
-    var team = $('panelTeam'), dir = $('panelDir');
-    if (id === 'team' || !SITES) { team.hidden = false; dir.hidden = true; window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-    var cat = SITES.categories.filter(function (c) { return c.id === id; })[0];
-    if (!cat) { team.hidden = false; dir.hidden = true; return; }
-    team.hidden = true; dir.hidden = false;
-    var total = SITES.categories.reduce(function (n, c) { return n + c.items.length; }, 0);
-    var html = '<p class="dir-head">' + cat.items.length + ' موقع في قسم «' + esc(cat.name) + '» · الإجمالي ' + total + ' موقع في ' + SITES.categories.length + ' أقسام — كل زرار بيفتح الموقع الرسمي في تاب جديد</p>';
-    cat.items.forEach(function (it) {
-      var paid = /مدفوع/.test(it.note);
-      var free = !paid && /مجاني/.test(it.note);
-      var tag = paid ? '<span class="site-tag paid">مدفوع</span>' : free ? '<span class="site-tag free">مجاني</span>' : '';
-      html += '<a class="site" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
-        '<span class="site-main"><span class="site-name">' + esc(it.name) + tag + '</span>' +
-        '<span class="site-note">' + esc(it.note) + '</span></span>' +
-        '<span class="site-go" aria-hidden="true">↗</span></a>';
-    });
-    dir.innerHTML = html;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
   /* ---------------- الإقلاع ---------------- */
   updateBadges();
   elKeyHint.hidden = anyTextProvider();
   updateOnline();
+  renderMembers();
+  chat.messages = loadChat();
+  renderChat();
+  elClear.hidden = !chat.messages.length;
   loadSites();
-
-  var saved = loadState();
-  if (saved && saved.blocks && saved.blocks.length) {
-    state = saved;
-    /* لو الجلسة اتقطعت أثناء الشغل، شيل علامة الانتظار */
-    state.blocks.forEach(function (b) { if (b.pending) { b.pending = false; b.error = true; b.note = 'اتقطع قبل ما يخلص — اضغط «لخّص الخطة» أو كمّل بالجولة.'; } });
-    elReq.value = state.request || '';
-    elRun.textContent = 'طلب جديد';
-    elClear.hidden = false;
-  }
-  renderFeed();
 
   if (/iPhone|iPad|iPod/.test(navigator.userAgent) && !standalone()) {
     elInstallHint.hidden = false;
