@@ -319,3 +319,4 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:rgba(25
 .msg-actions{display:flex;gap:8px;margin-top:9px}
 .msg-actions .mini{min-height:34px;padding:0 12px;font-size:.75rem}
 .dir-foot{margin-top:6px;font-size:.8rem;color:var(--muted);text-align:center}
+.dir-line{font-size:.8rem;color:#a7f3d0;background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.25);border-radius:10px;padding:7px 11px;margin:0 0 2px}
