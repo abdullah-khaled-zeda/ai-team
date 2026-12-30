@@ -8,52 +8,97 @@
     {
      "name": "ChatGPT",
      "url": "https://chatgpt.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Claude",
      "url": "https://claude.ai",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Gemini",
      "url": "https://gemini.google.com",
-     "note": "مجاني · محتاج حساب جوجل"
+     "paid": false
     },
     {
      "name": "Copilot",
      "url": "https://copilot.com",
-     "note": "مجاني · محتاج حساب مايكروسوفت"
+     "paid": false
     },
     {
      "name": "Perplexity",
      "url": "https://www.perplexity.ai",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "HuggingChat",
      "url": "https://huggingface.co/chat",
-     "note": "مجاني · محتاج حساب Hugging Face"
+     "paid": false
     },
     {
      "name": "Poe",
      "url": "https://poe.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Pi",
      "url": "https://pi.ai",
-     "note": "مجاني · محتاج حساب"
+     "paid": false
     },
     {
      "name": "You.com",
      "url": "https://you.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Character.ai",
      "url": "https://character.ai",
-     "note": "مجاني · محتاج حساب"
+     "paid": false
+    },
+    {
+     "name": "Replika",
+     "url": "https://replika.com",
+     "paid": false
+    },
+    {
+     "name": "Chai",
+     "url": "https://chai-research.com",
+     "paid": false
+    },
+    {
+     "name": "Kajiwoto",
+     "url": "https://kajiwoto.com",
+     "paid": false
+    },
+    {
+     "name": "Kindroid",
+     "url": "https://kindroid.ai",
+     "paid": false
+    },
+    {
+     "name": "Nomi.ai",
+     "url": "https://nomi.ai",
+     "paid": false
+    },
+    {
+     "name": "Paradot",
+     "url": "https://paradot.ai",
+     "paid": false
+    },
+    {
+     "name": "Woebot",
+     "url": "https://woebothealth.com",
+     "paid": false
+    },
+    {
+     "name": "Wysa",
+     "url": "https://www.wysa.com",
+     "paid": false
+    },
+    {
+     "name": "Youper",
+     "url": "https://youper.ai",
+     "paid": false
     }
    ]
   },
@@ -64,37 +109,147 @@
     {
      "name": "Stable Diffusion",
      "url": "https://stability.ai",
-     "note": "محتاج حساب · فيه رصيد مجاني محدود"
+     "paid": false
+    },
+    {
+     "name": "Midjourney",
+     "url": "https://www.midjourney.com",
+     "paid": true
+    },
+    {
+     "name": "DALL·E",
+     "url": "https://openai.com/index/dall-e-3",
+     "paid": true
     },
     {
      "name": "Leonardo",
      "url": "https://leonardo.ai",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Ideogram",
      "url": "https://ideogram.ai",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Craiyon",
      "url": "https://craiyon.com",
-     "note": "مجاني · من غير حساب"
+     "paid": false
     },
     {
      "name": "Playground",
      "url": "https://playgroundai.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Recraft",
      "url": "https://www.recraft.ai",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Krea",
      "url": "https://www.krea.ai",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
+    },
+    {
+     "name": "Magnific",
+     "url": "https://www.magnific.com",
+     "paid": true
+    },
+    {
+     "name": "Photoroom",
+     "url": "https://www.photoroom.com",
+     "paid": false
+    },
+    {
+     "name": "Claid.ai",
+     "url": "https://claid.ai",
+     "paid": false
+    },
+    {
+     "name": "Picsart",
+     "url": "https://picsart.com",
+     "paid": false
+    },
+    {
+     "name": "Fotor",
+     "url": "https://www.fotor.com",
+     "paid": false
+    },
+    {
+     "name": "Pixlr",
+     "url": "https://pixlr.com",
+     "paid": false
+    },
+    {
+     "name": "BeFunky",
+     "url": "https://www.befunky.com",
+     "paid": false
+    },
+    {
+     "name": "Canva",
+     "url": "https://www.canva.com",
+     "paid": false
+    },
+    {
+     "name": "Adobe Express",
+     "url": "https://www.adobe.com/express",
+     "paid": false
+    },
+    {
+     "name": "Adobe Firefly",
+     "url": "https://firefly.adobe.com",
+     "paid": false
+    },
+    {
+     "name": "Microsoft Designer",
+     "url": "https://designer.microsoft.com",
+     "paid": false
+    },
+    {
+     "name": "Vectorizer.ai",
+     "url": "https://vectorizer.ai",
+     "paid": true
+    },
+    {
+     "name": "Kittl",
+     "url": "https://www.kittl.com",
+     "paid": false
+    },
+    {
+     "name": "Looka",
+     "url": "https://www.looka.com",
+     "paid": true
+    },
+    {
+     "name": "Brandmark",
+     "url": "https://brandmark.io",
+     "paid": true
+    },
+    {
+     "name": "Tailor Brands",
+     "url": "https://www.tailorbrands.com",
+     "paid": true
+    },
+    {
+     "name": "Designs.ai",
+     "url": "https://designs.ai",
+     "paid": true
+    },
+    {
+     "name": "Logomaster",
+     "url": "https://logomaster.ai",
+     "paid": true
+    },
+    {
+     "name": "Hatchful",
+     "url": "https://www.shopify.com/tools/logo-maker",
+     "paid": false
+    },
+    {
+     "name": "Zillion Designs",
+     "url": "https://www.zilliondesigns.com",
+     "paid": true
     }
    ]
   },
@@ -105,42 +260,122 @@
     {
      "name": "Runway",
      "url": "https://runway.com",
-     "note": "محتاج حساب · رصيد مجاني محدود"
+     "paid": false
     },
     {
      "name": "Pika",
      "url": "https://pika.art",
-     "note": "محتاج حساب · رصيد مجاني محدود"
+     "paid": false
     },
     {
      "name": "Luma",
      "url": "https://lumalabs.ai",
-     "note": "محتاج حساب · رصيد مجاني محدود"
+     "paid": false
+    },
+    {
+     "name": "Sora",
+     "url": "https://sora.com",
+     "paid": true
     },
     {
      "name": "Kling",
      "url": "https://kling.ai",
-     "note": "محتاج حساب · رصيد مجاني محدود"
+     "paid": false
     },
     {
      "name": "Hailuo",
      "url": "https://hailuoai.video",
-     "note": "محتاج حساب · رصيد مجاني محدود"
+     "paid": false
     },
     {
      "name": "Haiper",
      "url": "https://haiper.ai",
-     "note": "محتاج حساب · رصيد مجاني محدود"
+     "paid": false
     },
     {
      "name": "Genmo",
      "url": "https://www.genmo.ai",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
+    },
+    {
+     "name": "Kaiber",
+     "url": "https://kaiber.ai",
+     "paid": true
     },
     {
      "name": "CapCut",
      "url": "https://www.capcut.com",
-     "note": "مجاني · محتاج حساب"
+     "paid": false
+    },
+    {
+     "name": "Steve.ai",
+     "url": "https://www.steve.ai",
+     "paid": false
+    },
+    {
+     "name": "Elai.io",
+     "url": "https://elai.io",
+     "paid": true
+    },
+    {
+     "name": "HeyGen",
+     "url": "https://www.heygen.com",
+     "paid": false
+    },
+    {
+     "name": "Synthesia",
+     "url": "https://www.synthesia.io",
+     "paid": true
+    },
+    {
+     "name": "D-ID",
+     "url": "https://www.d-id.com",
+     "paid": true
+    },
+    {
+     "name": "DeepBrain AI",
+     "url": "https://www.aistudios.com",
+     "paid": true
+    },
+    {
+     "name": "Colossyan",
+     "url": "https://www.colossyan.com",
+     "paid": true
+    },
+    {
+     "name": "Tavus",
+     "url": "https://www.tavus.io",
+     "paid": true
+    },
+    {
+     "name": "Argil",
+     "url": "https://www.argil.ai",
+     "paid": true
+    },
+    {
+     "name": "Captions",
+     "url": "https://www.captions.ai",
+     "paid": false
+    },
+    {
+     "name": "Opus Clip",
+     "url": "https://www.opus.pro",
+     "paid": false
+    },
+    {
+     "name": "Klap",
+     "url": "https://klap.app",
+     "paid": false
+    },
+    {
+     "name": "Vidyo.ai",
+     "url": "https://vidyo.ai",
+     "paid": false
+    },
+    {
+     "name": "2short.ai",
+     "url": "https://2short.ai",
+     "paid": false
     }
    ]
   },
@@ -151,42 +386,77 @@
     {
      "name": "Suno",
      "url": "https://suno.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Udio",
      "url": "https://www.udio.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "ElevenLabs",
      "url": "https://elevenlabs.io",
-     "note": "مجاني بحدود · فيه API بمفتاح مجاني"
+     "paid": false
     },
     {
      "name": "Mubert",
      "url": "https://mubert.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Soundful",
      "url": "https://soundful.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Boomy",
      "url": "https://boomy.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Loudly",
      "url": "https://www.loudly.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Beatoven",
      "url": "https://www.beatoven.ai",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
+    },
+    {
+     "name": "Aimi",
+     "url": "https://aimi.fm",
+     "paid": false
+    },
+    {
+     "name": "Brain.fm",
+     "url": "https://www.brain.fm",
+     "paid": true
+    },
+    {
+     "name": "Endel",
+     "url": "https://endel.io",
+     "paid": true
+    },
+    {
+     "name": "Snipd",
+     "url": "https://www.snipd.com",
+     "paid": false
+    },
+    {
+     "name": "Descript",
+     "url": "https://www.descript.com",
+     "paid": false
+    },
+    {
+     "name": "Otter",
+     "url": "https://otter.ai",
+     "paid": false
+    },
+    {
+     "name": "Fireflies",
+     "url": "https://fireflies.ai",
+     "paid": false
     }
    ]
   },
@@ -195,54 +465,49 @@
    "name": "كود",
    "items": [
     {
-     "name": "Copilot",
+     "name": "GitHub Copilot",
      "url": "https://github.com/features/copilot",
-     "note": "فيه خطة مجانية محدودة · محتاج حساب GitHub"
-    },
-    {
-     "name": "Devin (Windsurf/Codeium)",
-     "url": "https://devin.ai",
-     "note": "فيه خطة مجانية · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Cursor",
      "url": "https://cursor.com",
-     "note": "فيه خطة مجانية محدودة · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Replit",
      "url": "https://replit.com",
-     "note": "فيه خطة مجانية · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Blackbox",
      "url": "https://www.blackbox.ai",
-     "note": "فيه خطة مجانية · محتاج حساب"
+     "paid": false
     },
     {
      "name": "v0",
      "url": "https://v0.app",
-     "note": "فيه رصيد مجاني · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Bolt",
      "url": "https://bolt.new",
-     "note": "فيه رصيد مجاني · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Lovable",
      "url": "https://lovable.dev",
-     "note": "فيه رصيد مجاني · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Aider",
      "url": "https://aider.chat",
-     "note": "مجاني مفتوح المصدر · محتاج مفتاح API"
+     "paid": false
     },
     {
      "name": "Continue",
      "url": "https://continue.dev",
-     "note": "مجاني مفتوح المصدر · محتاج مفتاح API"
+     "paid": false
     }
    ]
   },
@@ -251,34 +516,69 @@
    "name": "كتابة",
    "items": [
     {
+     "name": "Jasper",
+     "url": "https://www.jasper.ai",
+     "paid": true
+    },
+    {
      "name": "Copy.ai",
      "url": "https://www.copy.ai",
-     "note": "فيه خطة مجانية محدودة"
+     "paid": false
     },
     {
      "name": "Writesonic",
      "url": "https://writesonic.com",
-     "note": "فيه خطة مجانية محدودة"
+     "paid": false
     },
     {
      "name": "Rytr",
      "url": "https://rytr.me",
-     "note": "فيه خطة مجانية محدودة"
+     "paid": false
     },
     {
      "name": "QuillBot",
      "url": "https://quillbot.com",
-     "note": "مجاني بحدود"
+     "paid": false
     },
     {
      "name": "Grammarly",
      "url": "https://www.grammarly.com",
-     "note": "مجاني بحدود"
+     "paid": false
+    },
+    {
+     "name": "Notion AI",
+     "url": "https://www.notion.com/product/ai",
+     "paid": true
     },
     {
      "name": "Gamma",
      "url": "https://gamma.app",
-     "note": "فيه رصيد مجاني · محتاج حساب"
+     "paid": false
+    },
+    {
+     "name": "Beautiful.ai",
+     "url": "https://www.beautiful.ai",
+     "paid": true
+    },
+    {
+     "name": "SlidesAI",
+     "url": "https://www.slidesai.io",
+     "paid": false
+    },
+    {
+     "name": "Motion",
+     "url": "https://www.usemotion.com",
+     "paid": true
+    },
+    {
+     "name": "DeepL",
+     "url": "https://www.deepl.com",
+     "paid": false
+    },
+    {
+     "name": "Readwise Reader",
+     "url": "https://readwise.io/read",
+     "paid": true
     }
    ]
   },
@@ -289,37 +589,102 @@
     {
      "name": "Perplexity",
      "url": "https://www.perplexity.ai",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Elicit",
      "url": "https://elicit.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Consensus",
      "url": "https://consensus.app",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "SciSpace",
      "url": "https://scispace.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
-     "name": "Gemini Notebook",
+     "name": "NotebookLM",
      "url": "https://notebook.google.com",
-     "note": "مجاني · محتاج حساب جوجل"
+     "paid": false
     },
     {
      "name": "ChatPDF",
      "url": "https://www.chatpdf.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Humata",
      "url": "https://www.humata.ai",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
+    },
+    {
+     "name": "AskYourPDF",
+     "url": "https://askyourpdf.com",
+     "paid": false
+    },
+    {
+     "name": "PDF.ai",
+     "url": "https://pdf.ai",
+     "paid": false
+    },
+    {
+     "name": "SciSummary",
+     "url": "https://scisummary.com",
+     "paid": false
+    },
+    {
+     "name": "Mapify",
+     "url": "https://mapify.so",
+     "paid": false
+    },
+    {
+     "name": "Research Rabbit",
+     "url": "https://www.researchrabbit.ai",
+     "paid": false
+    },
+    {
+     "name": "Connected Papers",
+     "url": "https://www.connectedpapers.com",
+     "paid": false
+    },
+    {
+     "name": "Litmaps",
+     "url": "https://www.litmaps.com",
+     "paid": false
+    },
+    {
+     "name": "Inciteful",
+     "url": "https://incitefulmed.com/academic",
+     "paid": false
+    },
+    {
+     "name": "Scite.ai",
+     "url": "https://scite.ai",
+     "paid": true
+    },
+    {
+     "name": "Paper Digest",
+     "url": "https://www.paperdigest.org",
+     "paid": false
+    },
+    {
+     "name": "Scholarcy",
+     "url": "https://www.scholarcy.com",
+     "paid": false
+    },
+    {
+     "name": "Glasp",
+     "url": "https://glasp.co",
+     "paid": false
+    },
+    {
+     "name": "Summify",
+     "url": "https://summify.io",
+     "paid": false
     }
    ]
   },
@@ -328,223 +693,262 @@
    "name": "إنتاجية",
    "items": [
     {
-     "name": "Notion",
-     "url": "https://www.notion.com",
-     "note": "مجاني بحدود · محتاج حساب"
-    },
-    {
-     "name": "Canva",
-     "url": "https://www.canva.com",
-     "note": "مجاني بحدود · محتاج حساب"
-    },
-    {
-     "name": "Figma",
-     "url": "https://www.figma.com",
-     "note": "مجاني بحدود · محتاج حساب"
-    },
-    {
      "name": "Taskade",
      "url": "https://www.taskade.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
-     "name": "Otter",
-     "url": "https://otter.ai",
-     "note": "مجاني بحدود · محتاج حساب"
+     "name": "Reclaim",
+     "url": "https://reclaim.ai",
+     "paid": false
     },
     {
-     "name": "Fireflies",
-     "url": "https://fireflies.ai",
-     "note": "مجاني بحدود · محتاج حساب"
+     "name": "Superhuman",
+     "url": "https://superhuman.com",
+     "paid": true
     },
     {
-     "name": "Descript",
-     "url": "https://www.descript.com",
-     "note": "مجاني بحدود · محتاج حساب"
-    }
-   ]
-  },
-  {
-   "id": "providers",
-   "name": "محلي / مزوّدين",
-   "items": [
-    {
-     "name": "Ollama",
-     "url": "https://ollama.com",
-     "note": "مجاني · بيشتغل على جهازك · من غير حساب"
+     "name": "Shortwave",
+     "url": "https://www.shortwave.com",
+     "paid": false
     },
     {
-     "name": "LM Studio",
-     "url": "https://lmstudio.ai",
-     "note": "مجاني · بيشتغل على جهازك · من غير حساب"
+     "name": "Spark",
+     "url": "https://sparkmailapp.com",
+     "paid": false
     },
     {
-     "name": "Hugging Face",
-     "url": "https://huggingface.co",
-     "note": "مجاني · فيه API بمفتاح مجاني"
+     "name": "Canary Mail",
+     "url": "https://canarymail.io",
+     "paid": false
     },
     {
-     "name": "Groq",
-     "url": "https://groq.com",
-     "note": "مجاني بمفتاح API"
+     "name": "Calendly",
+     "url": "https://calendly.com",
+     "paid": false
     },
     {
-     "name": "Together",
-     "url": "https://www.together.ai",
-     "note": "رصيد مجاني محدود · محتاج مفتاح API"
+     "name": "Doodle",
+     "url": "https://doodle.com",
+     "paid": false
     },
     {
-     "name": "OpenRouter",
-     "url": "https://openrouter.ai",
-     "note": "موديلات :free بمفتاح API"
+     "name": "SavvyCal",
+     "url": "https://savvycal.com",
+     "paid": true
+    },
+    {
+     "name": "Cal.com",
+     "url": "https://cal.com",
+     "paid": false
+    },
+    {
+     "name": "Fantastical",
+     "url": "https://flexibits.com/fantastical",
+     "paid": true
+    },
+    {
+     "name": "Morgen",
+     "url": "https://www.morgen.so",
+     "paid": false
+    },
+    {
+     "name": "Vimcal",
+     "url": "https://www.vimcal.com",
+     "paid": true
+    },
+    {
+     "name": "Akiflow",
+     "url": "https://akiflow.com",
+     "paid": true
+    },
+    {
+     "name": "Sunsama",
+     "url": "https://www.sunsama.com",
+     "paid": true
+    },
+    {
+     "name": "SkedPal",
+     "url": "https://www.skedpal.com",
+     "paid": true
+    },
+    {
+     "name": "TimeHero",
+     "url": "https://www.timehero.com",
+     "paid": true
+    },
+    {
+     "name": "Trevor AI",
+     "url": "https://trevor.app",
+     "paid": false
+    },
+    {
+     "name": "Missive",
+     "url": "https://missiveapp.com",
+     "paid": false
+    },
+    {
+     "name": "Front",
+     "url": "https://front.com",
+     "paid": true
     }
    ]
   },
   {
    "id": "design",
-   "name": "تصميم / لوجو",
+   "name": "تصميم",
    "items": [
     {
      "name": "Canva",
      "url": "https://www.canva.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Figma",
      "url": "https://www.figma.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
-     "name": "Adobe Express",
-     "url": "https://www.adobe.com/express",
-     "note": "مجاني بحدود · محتاج حساب Adobe"
+     "name": "Miro",
+     "url": "https://miro.com",
+     "paid": false
     },
     {
-     "name": "VistaCreate",
-     "url": "https://create.vista.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "name": "Whimsical",
+     "url": "https://whimsical.com",
+     "paid": false
     },
     {
-     "name": "Pixlr",
-     "url": "https://pixlr.com",
-     "note": "مجاني بحدود · من غير حساب"
+     "name": "FigJam",
+     "url": "https://www.figma.com/figjam",
+     "paid": false
     },
-    {
-     "name": "Photopea",
-     "url": "https://www.photopea.com",
-     "note": "مجاني · من غير حساب"
-    },
-    {
-     "name": "Coolors",
-     "url": "https://coolors.co",
-     "note": "مجاني · من غير حساب"
-    },
-    {
-     "name": "Brandmark",
-     "url": "https://brandmark.io",
-     "note": "مجاني للمعاينة · محتاج حساب"
-    },
-    {
-     "name": "Looka",
-     "url": "https://www.looka.com",
-     "note": "مجاني للمعاينة · محتاج حساب"
-    },
-    {
-     "name": "Shopify Logo Maker",
-     "url": "https://www.shopify.com/tools/logo-maker",
-     "note": "مجاني · محتاج حساب Shopify"
-    }
-   ]
-  },
-  {
-   "id": "sites",
-   "name": "مواقع",
-   "items": [
     {
      "name": "Framer",
      "url": "https://www.framer.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Webflow",
      "url": "https://webflow.com",
-     "note": "مجاني بحدود · محتاج حساب"
-    },
-    {
-     "name": "Carrd",
-     "url": "https://carrd.co",
-     "note": "مجاني · محتاج حساب"
-    },
-    {
-     "name": "Wix",
-     "url": "https://www.wix.com",
-     "note": "مجاني بحدود · محتاج حساب"
-    },
-    {
-     "name": "Squarespace",
-     "url": "https://www.squarespace.com",
-     "note": "محتاج حساب · فيه فترة تجربة"
-    },
-    {
-     "name": "WordPress.com",
-     "url": "https://wordpress.com",
-     "note": "مجاني بحدود · محتاج حساب"
-    },
+     "paid": false
+    }
+   ]
+  },
+  {
+   "id": "websites",
+   "name": "مواقع",
+   "items": [
     {
      "name": "Durable",
      "url": "https://durable.com",
-     "note": "محتاج حساب · فيه فترة تجربة"
+     "paid": true
     },
     {
-     "name": "Typedream",
-     "url": "https://typedream.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "name": "Mixo",
+     "url": "https://www.mixo.io",
+     "paid": false
+    },
+    {
+     "name": "Unicorn Platform",
+     "url": "https://unicornplatform.com",
+     "paid": false
+    },
+    {
+     "name": "Landingsite.ai",
+     "url": "https://landingsite.ai",
+     "paid": false
+    },
+    {
+     "name": "Butternut.ai",
+     "url": "https://butternut.ai",
+     "paid": false
+    },
+    {
+     "name": "Hostinger AI",
+     "url": "https://www.hostinger.com",
+     "paid": false
+    },
+    {
+     "name": "10Web",
+     "url": "https://10web.io",
+     "paid": false
+    },
+    {
+     "name": "Elementor AI",
+     "url": "https://elementor.com",
+     "paid": false
+    },
+    {
+     "name": "Wix ADI",
+     "url": "https://www.wix.com",
+     "paid": false
+    },
+    {
+     "name": "Jimdo",
+     "url": "https://www.jimdo.com",
+     "paid": false
+    },
+    {
+     "name": "GoDaddy AI",
+     "url": "https://www.godaddy.com",
+     "paid": false
+    },
+    {
+     "name": "Squarespace AI",
+     "url": "https://www.squarespace.com",
+     "paid": false
+    },
+    {
+     "name": "Shopify Magic",
+     "url": "https://www.shopify.com",
+     "paid": false
     }
    ]
   },
   {
    "id": "marketing",
-   "name": "تسويق",
+   "name": "تسويق / تجارة",
    "items": [
     {
-     "name": "Mailchimp",
+     "name": "Klaviyo AI",
+     "url": "https://www.klaviyo.com",
+     "paid": false
+    },
+    {
+     "name": "Mailchimp AI",
      "url": "https://mailchimp.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
-     "name": "Brevo",
-     "url": "https://www.brevo.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "name": "CopyMonkey",
+     "url": "https://copymonkey.ai",
+     "paid": false
     },
     {
-     "name": "HubSpot",
-     "url": "https://www.hubspot.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "name": "Helium 10",
+     "url": "https://www.helium10.com",
+     "paid": false
     },
     {
-     "name": "Buffer",
-     "url": "https://buffer.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "name": "Jungle Scout",
+     "url": "https://www.junglescout.com",
+     "paid": false
     },
     {
-     "name": "Later",
-     "url": "https://later.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "name": "Perpetua",
+     "url": "https://www.perpetua.io",
+     "paid": true
     },
     {
-     "name": "Hootsuite",
-     "url": "https://www.hootsuite.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "name": "Pacvue",
+     "url": "https://pacvue.com",
+     "paid": true
     },
     {
-     "name": "AdCreative.ai",
-     "url": "https://www.adcreative.ai",
-     "note": "محتاج حساب · فيه تجربة مجانية"
-    },
-    {
-     "name": "Predis.ai",
-     "url": "https://www.predis.ai",
-     "note": "مجاني بحدود · محتاج حساب"
+     "name": "Ecomtent",
+     "url": "https://ecomtent.ai",
+     "paid": true
     }
    ]
   },
@@ -555,37 +959,77 @@
     {
      "name": "LinkedIn",
      "url": "https://www.linkedin.com",
-     "note": "مجاني · محتاج حساب"
-    },
-    {
-     "name": "Indeed",
-     "url": "https://www.indeed.com",
-     "note": "مجاني · محتاج حساب"
-    },
-    {
-     "name": "Bayt",
-     "url": "https://www.bayt.com",
-     "note": "مجاني · محتاج حساب"
-    },
-    {
-     "name": "Wuzzuf",
-     "url": "https://www.wuzzuf.net",
-     "note": "مجاني · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Resume.io",
      "url": "https://resume.io",
-     "note": "مجاني بحدود · محتاج حساب"
-    },
-    {
-     "name": "Novoresume",
-     "url": "https://novoresume.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Rezi",
      "url": "https://www.rezi.ai",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
+    },
+    {
+     "name": "Kickresume",
+     "url": "https://www.kickresume.com",
+     "paid": false
+    },
+    {
+     "name": "Teal",
+     "url": "https://www.tealhq.com",
+     "paid": false
+    },
+    {
+     "name": "Jobscan",
+     "url": "https://www.jobscan.co",
+     "paid": false
+    },
+    {
+     "name": "Huntr",
+     "url": "https://huntr.co",
+     "paid": false
+    },
+    {
+     "name": "Careerflow",
+     "url": "https://www.careerflow.ai",
+     "paid": false
+    },
+    {
+     "name": "Yoodli",
+     "url": "https://yoodli.ai",
+     "paid": false
+    },
+    {
+     "name": "Final Round AI",
+     "url": "https://www.finalroundai.com",
+     "paid": true
+    },
+    {
+     "name": "Interview Warmup",
+     "url": "https://grow.google/certificates/interview-warmup/",
+     "paid": false
+    },
+    {
+     "name": "Poised",
+     "url": "https://www.poised.com",
+     "paid": true
+    },
+    {
+     "name": "Orai",
+     "url": "https://www.orai.com",
+     "paid": true
+    },
+    {
+     "name": "Speeko",
+     "url": "https://www.speeko.co",
+     "paid": true
+    },
+    {
+     "name": "VirtualSpeech",
+     "url": "https://virtualspeech.com",
+     "paid": true
     }
    ]
   },
@@ -594,39 +1038,49 @@
    "name": "صحة",
    "items": [
     {
-     "name": "Healthline",
-     "url": "https://www.healthline.com",
-     "note": "مجاني · من غير حساب"
-    },
-    {
-     "name": "Mayo Clinic",
-     "url": "https://www.mayoclinic.org",
-     "note": "مجاني · من غير حساب"
-    },
-    {
      "name": "Ada Health",
      "url": "https://ada.com",
-     "note": "مجاني · محتاج حساب"
+     "paid": false
     },
     {
-     "name": "Medisafe",
-     "url": "https://medisafeapp.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "name": "Buoy Health",
+     "url": "https://www.buoyhealth.com",
+     "paid": false
     },
     {
-     "name": "MyFitnessPal",
-     "url": "https://www.myfitnesspal.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "name": "K Health",
+     "url": "https://khealth.com",
+     "paid": false
+    },
+    {
+     "name": "MindDoc",
+     "url": "https://minddoc.com",
+     "paid": false
     },
     {
      "name": "Headspace",
      "url": "https://www.headspace.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Calm",
      "url": "https://www.calm.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
+    },
+    {
+     "name": "Sleep Cycle",
+     "url": "https://www.sleepcycle.com",
+     "paid": false
+    },
+    {
+     "name": "Talkspace",
+     "url": "https://www.talkspace.com",
+     "paid": true
+    },
+    {
+     "name": "BetterHelp",
+     "url": "https://www.betterhelp.com",
+     "paid": true
     }
    ]
   },
@@ -637,154 +1091,266 @@
     {
      "name": "Obsidian",
      "url": "https://obsidian.md",
-     "note": "مجاني · من غير حساب"
-    },
-    {
-     "name": "Evernote",
-     "url": "https://evernote.com",
-     "note": "مجاني بحدود · محتاج حساب"
-    },
-    {
-     "name": "OneNote",
-     "url": "https://www.onenote.com",
-     "note": "مجاني · محتاج حساب مايكروسوفت"
-    },
-    {
-     "name": "Mem",
-     "url": "https://mem.ai",
-     "note": "مجاني بحدود · محتاج حساب"
-    },
-    {
-     "name": "Reflect",
-     "url": "https://reflect.app",
-     "note": "محتاج حساب · فيه تجربة مجانية"
-    },
-    {
-     "name": "Joplin",
-     "url": "https://joplinapp.org",
-     "note": "مجاني مفتوح المصدر · من غير حساب"
+     "paid": false
     },
     {
      "name": "Logseq",
      "url": "https://logseq.com",
-     "note": "مجاني مفتوح المصدر · من غير حساب"
+     "paid": false
     },
     {
-     "name": "Anytype",
-     "url": "https://anytype.io",
-     "note": "مجاني · محتاج حساب"
+     "name": "Roam Research",
+     "url": "https://roamresearch.com",
+     "paid": true
     },
     {
-     "name": "Craft",
-     "url": "https://www.craft.do",
-     "note": "مجاني بحدود · محتاج حساب"
+     "name": "Mem.ai",
+     "url": "https://mem.ai",
+     "paid": false
     },
     {
-     "name": "Google Keep",
-     "url": "https://keep.google.com",
-     "note": "مجاني · محتاج حساب جوجل"
+     "name": "Reflect",
+     "url": "https://reflect.app",
+     "paid": true
+    },
+    {
+     "name": "Tana",
+     "url": "https://tana.inc",
+     "paid": false
+    },
+    {
+     "name": "Heptabase",
+     "url": "https://heptabase.com",
+     "paid": true
+    },
+    {
+     "name": "Scrintal",
+     "url": "https://www.scrintal.com",
+     "paid": true
+    },
+    {
+     "name": "Milanote",
+     "url": "https://milanote.com",
+     "paid": false
+    },
+    {
+     "name": "Notion",
+     "url": "https://www.notion.com",
+     "paid": false
     }
    ]
   },
   {
    "id": "mind",
-   "name": "خرائط ذهنية / دياجرام",
+   "name": "خرائط / دياجرام",
    "items": [
     {
-     "name": "Miro",
-     "url": "https://miro.com",
-     "note": "مجاني بحدود · محتاج حساب"
-    },
-    {
-     "name": "Lucidchart",
-     "url": "https://www.lucidchart.com",
-     "note": "مجاني بحدود · محتاج حساب"
-    },
-    {
-     "name": "MindMeister",
-     "url": "https://www.mindmeister.com",
-     "note": "مجاني بحدود · محتاج حساب"
-    },
-    {
-     "name": "Xmind",
-     "url": "https://xmind.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "name": "Mural",
+     "url": "https://www.mural.co",
+     "paid": false
     },
     {
      "name": "Whimsical",
      "url": "https://whimsical.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
     },
     {
-     "name": "draw.io",
-     "url": "https://app.diagrams.net",
-     "note": "مجاني · من غير حساب"
-    },
-    {
-     "name": "Excalidraw",
-     "url": "https://excalidraw.com",
-     "note": "مجاني · من غير حساب"
+     "name": "MindMeister",
+     "url": "https://www.mindmeister.com",
+     "paid": false
     },
     {
      "name": "Coggle",
      "url": "https://coggle.it",
-     "note": "مجاني بحدود · محتاج حساب"
+     "paid": false
+    },
+    {
+     "name": "XMind",
+     "url": "https://xmind.com",
+     "paid": false
+    },
+    {
+     "name": "Miro",
+     "url": "https://miro.com",
+     "paid": false
+    },
+    {
+     "name": "Lucidchart",
+     "url": "https://www.lucidchart.com",
+     "paid": false
+    },
+    {
+     "name": "Draw.io",
+     "url": "https://app.diagrams.net",
+     "paid": false
+    },
+    {
+     "name": "Excalidraw",
+     "url": "https://excalidraw.com",
+     "paid": false
     },
     {
      "name": "tldraw",
      "url": "https://www.tldraw.com",
-     "note": "مجاني · من غير حساب"
+     "paid": false
     },
     {
-     "name": "GitMind",
-     "url": "https://gitmind.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "name": "Eraser.io",
+     "url": "https://www.eraser.io",
+     "paid": false
     }
    ]
   },
   {
    "id": "data",
-   "name": "بيانات / تحليل",
+   "name": "بيانات",
    "items": [
     {
-     "name": "Julius AI",
-     "url": "https://julius.ai",
-     "note": "مجاني بحدود · محتاج حساب"
-    },
-    {
-     "name": "Rows",
-     "url": "https://rows.com",
-     "note": "مجاني بحدود · محتاج حساب"
-    },
-    {
-     "name": "Tableau Public",
+     "name": "Tableau",
      "url": "https://www.tableau.com",
-     "note": "مجاني · محتاج حساب"
+     "paid": false
     },
     {
      "name": "Power BI",
      "url": "https://powerbi.microsoft.com",
-     "note": "مجاني بحدود · محتاج حساب مايكروسوفت"
+     "paid": false
     },
     {
-     "name": "Looker Studio",
+     "name": "Looker",
      "url": "https://lookerstudio.google.com",
-     "note": "مجاني · محتاج حساب جوجل"
+     "paid": false
     },
     {
-     "name": "Hex",
-     "url": "https://hex.tech",
-     "note": "مجاني بحدود · محتاج حساب"
+     "name": "Metabase",
+     "url": "https://www.metabase.com",
+     "paid": false
     },
     {
-     "name": "Deepnote",
-     "url": "https://deepnote.com",
-     "note": "مجاني بحدود · محتاج حساب"
+     "name": "Observable",
+     "url": "https://observablehq.com",
+     "paid": false
     },
     {
-     "name": "Akkio",
-     "url": "https://www.akkio.com",
-     "note": "محتاج حساب · فيه تجربة مجانية"
+     "name": "Chart.js",
+     "url": "https://www.chartjs.org",
+     "paid": false
+    },
+    {
+     "name": "Plotly",
+     "url": "https://plotly.com",
+     "paid": false
+    }
+   ]
+  },
+  {
+   "id": "providers",
+   "name": "محلي / مزوّدين",
+   "items": [
+    {
+     "name": "Ollama",
+     "url": "https://ollama.com",
+     "paid": false
+    },
+    {
+     "name": "LM Studio",
+     "url": "https://lmstudio.ai",
+     "paid": false
+    },
+    {
+     "name": "Hugging Face",
+     "url": "https://huggingface.co",
+     "paid": false
+    },
+    {
+     "name": "Groq",
+     "url": "https://groq.com",
+     "paid": false
+    },
+    {
+     "name": "Together",
+     "url": "https://www.together.ai",
+     "paid": false
+    },
+    {
+     "name": "OpenRouter",
+     "url": "https://openrouter.ai",
+     "paid": false
+    }
+   ]
+  },
+  {
+   "id": "notai",
+   "name": "مش أدوات AI",
+   "items": [
+    {
+     "name": "AWS",
+     "url": "https://aws.amazon.com",
+     "paid": true
+    },
+    {
+     "name": "Azure",
+     "url": "https://azure.microsoft.com",
+     "paid": true
+    },
+    {
+     "name": "Google Cloud",
+     "url": "https://cloud.google.com",
+     "paid": true
+    },
+    {
+     "name": "DigitalOcean",
+     "url": "https://www.digitalocean.com",
+     "paid": true
+    },
+    {
+     "name": "Cloudflare",
+     "url": "https://www.cloudflare.com",
+     "paid": false
+    },
+    {
+     "name": "MongoDB",
+     "url": "https://www.mongodb.com",
+     "paid": false
+    },
+    {
+     "name": "Redis",
+     "url": "https://redis.io",
+     "paid": false
+    },
+    {
+     "name": "PostgreSQL",
+     "url": "https://www.postgresql.org",
+     "paid": false
+    },
+    {
+     "name": "MySQL",
+     "url": "https://www.mysql.com",
+     "paid": false
+    },
+    {
+     "name": "Gmail",
+     "url": "https://mail.google.com",
+     "paid": false
+    },
+    {
+     "name": "Outlook",
+     "url": "https://outlook.com",
+     "paid": false
+    },
+    {
+     "name": "Namecheap",
+     "url": "https://www.namecheap.com",
+     "paid": true
+    },
+    {
+     "name": "Hostinger",
+     "url": "https://www.hostinger.com",
+     "paid": true
+    },
+    {
+     "name": "GoDaddy",
+     "url": "https://www.godaddy.com",
+     "paid": true
     }
    ]
   }
