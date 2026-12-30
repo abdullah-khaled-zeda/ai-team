@@ -15,6 +15,13 @@
     pollinations: { label: 'Pollinations', needsKey: false }
   };
 
+  var MODELS = {
+    gemini: ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.5-flash', 'gemini-3-flash-preview', 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash'],
+    groq: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'moonshotai/kimi-k2-instruct', 'openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'gemma2-9b-it'],
+    openrouter: ['moonshotai/kimi-k2:free', 'z-ai/glm-4.5-air:free', 'nvidia/nemotron-nano-9b-v2:free', 'deepseek/deepseek-chat-v3-0324:free', 'qwen/qwen-2.5-72b-instruct:free', 'meta-llama/llama-3.3-70b-instruct:free', 'google/gemma-3-27b-it:free', 'mistralai/mistral-small-3.2-24b-instruct:free']
+  };
+  var PAID = ['ChatGPT — OpenAI', 'Claude — Anthropic', 'Midjourney', 'DALL·E / Sora — OpenAI', 'Runway (فيديو)', 'ElevenLabs (صوت)'];
+
   /* ---------------- الفريق ---------------- */
   var COMMON = 'قواعد الكتابة: اكتب بالعربي المصري الواضح (مش فصحى تقيلة). من ٩٠ لـ ١٨٠ كلمة. نقاط قصيرة، كل نقطة في سطر لوحدها. مفيش مقدمات ولا خاتمة ولا اعتذار. ابنِ على كلام اللي قبلك: كمّل عليه أو صحّح الغلط، ومتكررش نفس الكلام.';
 
@@ -42,6 +49,10 @@
     { id: 'trans', cls: 'trans', emoji: '🌐', name: 'المترجم', role: 'عربي ↔ إنجليزي · مصطلحات · صياغة', order: ['openrouter', 'groq', 'gemini'],
       system: 'انت مترجم محترف عربي↔إنجليزي. دورك: تطلع أهم المصطلحات والجمل في الطلب بالعربي والإنجليزي، وتترجم العرض/الوصف الأساسي للاتنين، وتنبّه على أي مصطلح له ترجمة أدق في المجال.',
       task: 'طلع أهم ٥ مصطلحات بالعربي والإنجليزي، وترجم أهم جملة/عرض في الطلب للاتنين.' },
+
+    { id: 'kimi', cls: 'kimi', emoji: '🧠', name: 'Kimi — المحلل العميق', role: 'تحليل طويل · صياغة · مراجعة نقدية', order: ['openrouter', 'groq'], models: { openrouter: 'moonshotai/kimi-k2:free', groq: 'moonshotai/kimi-k2-instruct' },
+      system: 'انت Kimi، محلل ومراجع عميق. دورك: تقرا الطلب وكلام الفريق وتطلع أعمق تحليل — الثغرات، الافتراضات اللي حد بنى عليها غلط، والتفاصيل اللي محدش شافها، وتصياغة نهائية مقترحة للفكرة في ٣ سطور.',
+      task: 'حلّل الفكرة بعمق: ٣ ثغرات أو افتراضات خطيرة، وتصياغة نهائية مقترحة للفكرة في ٣ سطور.' },
 
     { id: 'video', cls: 'video', emoji: '🎬', name: 'الفيديو', role: 'سكريبت · مشاهد · لقطات', order: ['gemini', 'groq', 'openrouter'],
       system: 'انت كاتب سكريبت فيديو تسويقي قصير. دورك: تقترح فيديو ٣٠–٦٠ ثانية: الفكرة في سطر، وبعدها المشاهد بالترتيب (رقم + اللقطة المطلوبة + النص اللي يتقال)، وبعدها الهوك في أول ٣ ثواني.',
@@ -72,6 +83,7 @@
   }
 
   function arabicError(e) {
+    var mname = e && e.model ? ' — الموديل: ' + e.model : '';
     var who = e && e.provider && PROVIDERS[e.provider] ? ' (' + PROVIDERS[e.provider].label + ')' : '';
     if (!e) return 'حصل خطأ غير متوقع. جرّب تاني.';
     if (e.code === 'no_key') return 'محتاج تضيف مفتاح واحد على الأقل من الإعدادات (Gemini أو Groq أو OpenRouter).';
@@ -82,8 +94,8 @@
     if (e.status === 400 || e.status === 401) return 'المفتاح غلط أو مش متفعّل' + who + '. افتح الإعدادات والزق المفتاح تاني.';
     if (e.status === 402) return 'المزوّد عايز رصيد مدفوع' + who + '. استخدم مزوّد مجاني تاني.';
     if (e.status === 403) return 'المفتاح مش مسموح له يستخدم الموديل ده' + who + '. جرّب مفتاح تاني.';
-    if (e.status === 404) return 'الموديل مش متاح للمفتاح ده' + who + '. جرّب تاني بعد شوية.';
-    if (e.status === 429) return 'خلصت الحصة المجانية دلوقت' + who + '. استنى شوية أو استخدم مزوّد تاني.';
+    if (e.status === 404) return 'الموديل مش متاح' + who + mname + '. الصفحة بتحوّل تلقائي لبديل مجاني — ولو ما فيش، اختار موديل تاني من الإعدادات.';
+    if (e.status === 429) return 'خلصت الحصة المجانية دلوقت' + who + mname + '. الصفحة بتحوّل لبديل مجاني، أو استنى شوية.';
     if (e.status >= 500) return 'سيرفر المزوّد مش مستقر دلوقتي' + who + '. جرّب تاني بعد دقيقة.';
     return 'حصل خطأ في الاتصال' + who + '. جرّب تاني.';
   }
@@ -138,13 +150,14 @@
       }), 60000, 'gemini');
   }
 
-  function geminiText(sys, user, maxTokens) {
+  function geminiText(sys, user, maxTokens, preferred) {
     var key = getKey('gemini');
     if (!key) return Promise.reject(new ApiError(0, 'no_key', '', 'gemini'));
     var cached = '';
     try { cached = localStorage.getItem(LS.model('gemini')) || ''; } catch (e) {}
     var tried = [];
-    if (cached) tried.push(cached);
+    if (preferred) tried.push(preferred);
+    if (cached && tried.indexOf(cached) < 0) tried.push(cached);
     GEMINI_PREFERRED.forEach(function (m) { if (tried.indexOf(m) < 0) tried.push(m); });
     var discovered = false;
     var i = 0;
@@ -178,7 +191,7 @@
         throw err;
       }).then(function (text) {
         try { localStorage.setItem(LS.model('gemini'), model); } catch (e) {}
-        return text;
+        return { text: text, model: model };
       });
     }
     return step();
@@ -217,14 +230,15 @@
       }), 60000, provider);
   }
 
-  function openaiText(provider, sys, user, maxTokens) {
+  function openaiText(provider, sys, user, maxTokens, preferred) {
     var key = getKey(provider);
     if (!key) return Promise.reject(new ApiError(0, 'no_key', '', provider));
     var cfg = OPENAI_CFG[provider];
     var cached = '';
     try { cached = localStorage.getItem(LS.model(provider)) || ''; } catch (e) {}
     var tried = [];
-    if (cached) tried.push(cached);
+    if (preferred) tried.push(preferred);
+    if (cached && tried.indexOf(cached) < 0) tried.push(cached);
     (OPENAI_PREF[provider] || []).forEach(function (m) { if (tried.indexOf(m) < 0) tried.push(m); });
     var discovered = false;
     var i = 0;
@@ -253,19 +267,19 @@
         throw err;
       }).then(function (text) {
         try { localStorage.setItem(LS.model(provider), model); } catch (e) {}
-        return text;
+        return { text: text, model: model };
       });
     }
     return step();
   }
 
-  function callText(provider, sys, user, maxTokens) {
-    if (provider === 'gemini') return geminiText(sys, user, maxTokens);
-    if (provider === 'groq' || provider === 'openrouter') return openaiText(provider, sys, user, maxTokens);
+  function callText(provider, sys, user, maxTokens, preferred) {
+    if (provider === 'gemini') return geminiText(sys, user, maxTokens, preferred);
+    if (provider === 'groq' || provider === 'openrouter') return openaiText(provider, sys, user, maxTokens, preferred);
     return Promise.reject(new ApiError(0, 'no_key', '', provider));
   }
 
-  function callWithProviders(order, sys, user, maxTokens) {
+  function callWithProviders(order, sys, user, maxTokens, models) {
     var usable = order.filter(available);
     if (!usable.length) return Promise.reject(new ApiError(0, 'no_key'));
     function pass() {
@@ -273,8 +287,9 @@
       function step() {
         if (i >= usable.length) return Promise.reject(lastErr || new ApiError(0, 'api'));
         var p = usable[i++];
-        return callText(p, sys, user, maxTokens).then(function (text) {
-          return { text: text, provider: p };
+        var preferred = models && models[p] ? models[p] : null;
+        return callText(p, sys, user, maxTokens, preferred).then(function (r) {
+          return { text: r.text, provider: p, model: r.model };
         }, function (err) { lastErr = err; return step(); });
       }
       return step();
@@ -387,11 +402,14 @@
     tag.className = 'tag' + (on ? ' on' : '');
   }
 
-  function fillCard(card, text, provider) {
+  function fillCard(card, text, provider, model) {
     var body = card.querySelector('.agent-body');
     body.classList.remove('loading');
     body.textContent = text;
-    if (provider) setTag(card, PROVIDERS[provider] ? PROVIDERS[provider].label : provider, true);
+    if (provider) {
+      var plabel = PROVIDERS[provider] ? PROVIDERS[provider].label : provider;
+      setTag(card, plabel + (model ? ' · ' + model.replace(/:free$/, ' (مجاني)') : ''), true);
+    }
     var foot = card.querySelector('.agent-foot');
     foot.hidden = false;
     foot.innerHTML = '';
@@ -472,7 +490,7 @@
         var sumCard = cardShell(SUMMARY_AGENT);
         if (b.pending) { /* loading shell */ }
         else if (b.error) noteCard(sumCard, b.note || 'حصل خطأ', 'خطأ');
-        else fillCard(sumCard, b.text, b.provider);
+        else fillCard(sumCard, b.text, b.provider, b.model);
         elFeed.appendChild(sumCard);
         return;
       }
@@ -483,7 +501,7 @@
       if (b.pending) { /* keep loading */ }
       else if (b.disabled) noteCard(card, b.note || 'مش مفعّل', 'مش مفعّل');
       else if (b.error) noteCard(card, b.note || 'حصل خطأ', 'خطأ');
-      else fillCard(card, b.text || '', b.provider);
+      else fillCard(card, b.text || '', b.provider, b.model);
       if (b.imgUrl && !b.pending) addImage(card, b.imgUrl, b.imgPrompt || '');
       elFeed.appendChild(card);
     });
@@ -611,8 +629,8 @@
       return null;
     }
     try {
-      var res = await callWithProviders(agent.order, agent.system, prompt, maxTokens);
-      block.pending = false; block.text = res.text; block.provider = res.provider;
+      var res = await callWithProviders(agent.order, agent.system, prompt, maxTokens, agent.models);
+      block.pending = false; block.text = res.text; block.provider = res.provider; block.model = res.model;
       saveState(); renderFeed(); scrollToLast();
       return block;
     } catch (err) {
@@ -703,7 +721,7 @@
     }
     try {
       var res = await callWithProviders(['gemini', 'groq', 'openrouter'], SUMMARY_SYSTEM, summaryPrompt(), 1300);
-      block.pending = false; block.text = res.text; block.provider = res.provider;
+      block.pending = false; block.text = res.text; block.provider = res.provider; block.model = res.model;
     } catch (err) {
       block.pending = false; block.error = true; block.note = arabicError(err);
     }
@@ -764,6 +782,39 @@
     });
   }
 
+  function fillCatalog() {
+    var cat = $('catalog');
+    if (cat && !cat.dataset.done) {
+      var html = '';
+      ['gemini', 'groq', 'openrouter'].forEach(function (p) {
+        html += '<p class="cat-head">' + PROVIDERS[p].label + ' <span class="cat-note">(محتاج مفتاح)</span></p><ul class="cat-list">';
+        MODELS[p].forEach(function (m) { html += '<li><code>' + m + '</code></li>'; });
+        html += '</ul>';
+      });
+      html += '<p class="cat-head">Pollinations <span class="cat-note">(صور — من غير مفتاح)</span></p><ul class="cat-list"><li><code>flux (افتراضي)</code></li></ul>';
+      cat.innerHTML = html;
+      cat.dataset.done = '1';
+    }
+    var paid = $('paidList');
+    if (paid && !paid.dataset.done) {
+      paid.innerHTML = PAID.map(function (x) { return '<li>' + esc(x) + ' <span class="cat-note">— محتاج مفتاح مدفوع</span></li>'; }).join('');
+      paid.dataset.done = '1';
+    }
+    ['gemini', 'groq', 'openrouter'].forEach(function (p) {
+      var sel = $('sel-' + p);
+      if (!sel) return;
+      var cur = '';
+      try { cur = localStorage.getItem(LS.model(p)) || ''; } catch (e) {}
+      if (!sel.dataset.done) {
+        var opts = '<option value="">تلقائي — الأسرع المتاح</option>';
+        MODELS[p].forEach(function (m) { opts += '<option value="' + m + '">' + m + '</option>'; });
+        sel.innerHTML = opts;
+        sel.dataset.done = '1';
+      }
+      sel.value = cur;
+    });
+  }
+
   function openSheet() {
     ['gemini', 'groq', 'openrouter'].forEach(function (p) {
       var el = $('key-' + p);
@@ -775,6 +826,7 @@
       try { m = localStorage.getItem(LS.model(p)) || ''; } catch (e) {}
       if (m) parts.push(PROVIDERS[p].label + ': ' + m);
     });
+    fillCatalog();
     elModelInfo.textContent = parts.length ? 'الموديلات المستخدمة — ' + parts.join(' · ') : '';
     updateBadges();
     elSheet.hidden = false;
@@ -837,6 +889,12 @@
       if (!v) { setKey(p, ''); return; }
       if (/\s/.test(v) || v.length < 15) { problems.push(PROVIDERS[p].label); return; }
       if (v !== getKey(p)) { setKey(p, v); try { localStorage.removeItem(LS.model(p)); } catch (e) {} }
+    });
+    ['gemini', 'groq', 'openrouter'].forEach(function (p) {
+      var sel = $('sel-' + p);
+      if (!sel) return;
+      var v = sel.value || '';
+      try { v ? localStorage.setItem(LS.model(p), v) : localStorage.removeItem(LS.model(p)); } catch (e) {}
     });
     updateBadges();
     if (problems.length) {
