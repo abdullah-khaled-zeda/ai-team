@@ -320,3 +320,12 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:rgba(25
 .msg-actions .mini{min-height:34px;padding:0 12px;font-size:.75rem}
 .dir-foot{margin-top:6px;font-size:.8rem;color:var(--muted);text-align:center}
 .dir-line{font-size:.8rem;color:#a7f3d0;background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.25);border-radius:10px;padding:7px 11px;margin:0 0 2px}
+.site-card{border-radius:14px}
+.site-card .site{border-radius:14px 14px 0 0;border-bottom:none}
+.site-key{border:1px solid var(--line);border-top:none;border-radius:0 0 14px 14px;background:rgba(255,255,255,.02);padding:9px 12px}
+.keyline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.keyinput{flex:1 1 140px;min-width:0;background:#0b1a29;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;font-size:.8rem}
+.keymask{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:#a7f3d0;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.25);border-radius:8px;padding:5px 9px}
+.test-out{font-size:.76rem;margin-top:6px;min-height:1em}
+.test-out.ok{color:#a7f3d0}
+.test-out.bad{color:#fca5a5}
