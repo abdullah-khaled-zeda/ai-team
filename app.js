@@ -451,21 +451,47 @@
     elAlert.hidden = false;
   }
 
+  function showToast(msg) {
+    var t = document.getElementById('toastBox');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'toastBox';
+      t.className = 'toast';
+      t.setAttribute('role', 'status');
+      t.setAttribute('aria-live', 'polite');
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { t.classList.remove('on'); }, 2200);
+  }
+
   function setProgress(txt) {
     if (txt) { elProgress.hidden = false; elProgressText.textContent = txt; }
     else elProgress.hidden = true;
   }
 
-  function copy(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+  function copyFallback(text) {
     return new Promise(function (res, rej) {
       try {
         var ta = document.createElement('textarea');
-        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select();
-        document.execCommand('copy'); document.body.removeChild(ta); res();
+        ta.value = text; ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0';
+        ta.style.opacity = '0'; ta.setAttribute('readonly', 'readonly');
+        document.body.appendChild(ta);
+        ta.select(); ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? res() : rej(new Error('copy failed'));
       } catch (e) { rej(e); }
     });
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return copyFallback(text); });
+    }
+    return copyFallback(text);
   }
 
   function saveState() {
@@ -515,6 +541,13 @@
     var isPlan = m.role === 'plan';
     var isInst = m.role === 'instinct';
     var meta = agentMeta(m.agentId);
+    if (m.role === 'sys') {
+      el.className = 'msg sys';
+      el.dataset.id = m.id;
+      el.innerHTML = '<div class="msg-body"></div>';
+      el.querySelector('.msg-body').textContent = m.text || '';
+      return el;
+    }
     var cls = isUser ? 'msg user' : isPlan ? 'msg plan' : isInst ? 'msg instinct' : 'msg agent ' + (meta ? meta.cls : '');
     el.className = cls;
     el.dataset.id = m.id;
@@ -558,8 +591,15 @@
     var cp = el.querySelector('.act-copy');
     cp.addEventListener('click', function () {
       var text = isInst ? instinctPayload() : (m.text || '');
-      copy(text).then(function () { cp.textContent = 'اتنسخ ✓'; setTimeout(function () { cp.textContent = isInst ? 'كمّل معايا' : 'نسخ'; }, 1600); },
-                       function () { cp.textContent = 'مقدرتش'; });
+      copy(text).then(function () {
+        cp.textContent = 'اتنسخ ✓';
+        showToast('اتنسخ ✓');
+        setTimeout(function () { cp.textContent = isInst ? 'كمّل معايا' : 'نسخ'; }, 1600);
+      }, function () {
+        cp.textContent = 'مقدرتش';
+        showToast('مقدرتش أنسخ — علّم على الكلام وانسخه بإيدك');
+        setTimeout(function () { cp.textContent = isInst ? 'كمّل معايا' : 'نسخ'; }, 2200);
+      });
     });
     var del = el.querySelector('.act-del');
     if (del) del.addEventListener('click', function () {
@@ -718,18 +758,32 @@
     return u ? u.text : '';
   }
 
+  var LS_PENDING = 'team.pending.v1';
+  function setPending(v) { try { v ? localStorage.setItem(LS_PENDING, v) : localStorage.removeItem(LS_PENDING); } catch (e) {} }
+  function getPending() { try { return localStorage.getItem(LS_PENDING) || ''; } catch (e) { return ''; } }
+
   async function sendMessage() {
     if (chat.running) return;
     var t = (elMsg.value || '').trim();
-    if (!t) { elMsg.focus(); return; }
+    if (!t) {
+      showAlert('اكتب طلبك الأول 🙂');
+      showToast('اكتب طلبك الأول 🙂');
+      elMsg.focus();
+      return;
+    }
     if (!anyTextProvider()) {
+      setPending(t);
+      pushMsg({ role: 'sys', text: 'محتاج مفتاح الأول — طلبك محفوظ هنا وهيبعت أول ما تضيفه' });
+      saveChat(); renderChat();
       elKeyHint.hidden = false; openSheet();
-      showAlert('محتاج تضيف مفتاح واحد على الأقل (Gemini مجاني، أو Groq، أو OpenRouter).');
+      showAlert('محتاج تضيف مفتاح واحد على الأقل (Gemini مجاني، أو Groq، أو OpenRouter). طلبك محفوظ وهيبعت لوحده أول ما تحفظ المفتاح.');
       return;
     }
     showAlert('');
+    setPending('');
     pushMsg({ role: 'user', text: t });
     elMsg.value = '';
+    autoGrow();
     renderChat();
     await respondAll();
   }
@@ -960,6 +1014,8 @@
     Array.prototype.forEach.call(nav.querySelectorAll('.tab'), function (b) {
       b.addEventListener('click', function () { showCategory(b.getAttribute('data-cat')); });
     });
+    if (wireTabArrows.update) wireTabArrows.update();
+    else setTimeout(function () { if (wireTabArrows.update) wireTabArrows.update(); }, 80);
   }
 
   var currentCat = 'team';
@@ -997,6 +1053,45 @@
     dir.innerHTML = html;
     wireKeyBlock(dir);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------------- صندوق الكتابة بيكبر ---------------- */
+  function autoGrow() {
+    if (!elMsg) return;
+    var maxH = Math.max(140, Math.round(window.innerHeight * 0.34));
+    elMsg.style.height = 'auto';
+    var h = Math.min(elMsg.scrollHeight + 2, maxH);
+    elMsg.style.height = h + 'px';
+    elMsg.style.overflowY = elMsg.scrollHeight > maxH ? 'auto' : 'hidden';
+  }
+  elMsg.addEventListener('input', autoGrow);
+  window.addEventListener('resize', autoGrow);
+
+  /* ---------------- أسهم شريط الأقسام ---------------- */
+  function wireTabArrows() {
+    var nav = $('tabs');
+    var prev = $('tabsPrev'), next = $('tabsNext');
+    if (!nav || !prev || !next) return;
+    function update() {
+      var max = nav.scrollWidth - nav.clientWidth;
+      var x = Math.abs(nav.scrollLeft);
+      prev.hidden = x <= 4;
+      next.hidden = x >= max - 4;
+      var wrap = nav.parentNode;
+      if (wrap && wrap.classList) wrap.classList.toggle('scrollable', max > 4);
+    }
+    function step(dir) {
+      var d = Math.max(140, Math.round(nav.clientWidth * 0.7));
+      // RTL: المحتوى بيبدأ من اليمين، فالسالب بيمشي للأقسام اللي بعده
+      nav.scrollBy({ left: (dir > 0 ? -d : d), behavior: 'smooth' });
+      setTimeout(update, 350);
+    }
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    nav.addEventListener('scroll', update);
+    setTimeout(update, 60);
+    setTimeout(update, 600);
+    wireTabArrows.update = update;
   }
 
   /* ---------------- الأحداث ---------------- */
@@ -1039,12 +1134,47 @@
       showAlert('المفاتيح دي شكلها ناقصة أو فيها مسافة: ' + problems.join('، ') + '. اتأكد إنك نسخت المفتاح كله.');
       return;
     }
+    var typedAny = ['gemini', 'groq', 'openrouter'].some(function (p) { return (($('key-' + p) || {}).value || '').trim().length > 0; });
+    if (!typedAny && !anyTextProvider()) {
+      showAlert('مفيش مفتاح في الخانات — الصق مفتاح واحد على الأقل (Gemini مجاني) وبعدها اضغط «حفظ المفاتيح».');
+      showToast('مفيش مفاتيح تحفظها');
+      return;
+    }
     showAlert('');
     closeSheet();
-    if (!anyTextProvider()) showAlert('لسه مفيش مفتاح شغال — ضيف واحد على الأقل عشان الفريق يرد.');
+    if (!anyTextProvider()) { showAlert('لسه مفيش مفتاح شغال — ضيف واحد على الأقل عشان الفريق يرد.'); return; }
+    var pend = getPending();
+    if (pend) {
+      setPending('');
+      elMsg.value = pend;
+      autoGrow();
+      showToast('المفتاح اتسجل — ببعت طلبك المحفوظ دلوقتي');
+      sendMessage();
+    } else {
+      showToast('المفاتيح اتحفظت ✓');
+    }
   });
 
+  var removeArmed = false;
   $('btnRemoveKey').addEventListener('click', function () {
+    var btn = $('btnRemoveKey');
+    if (!anyTextProvider() && !['gemini', 'groq', 'openrouter'].some(function (p) { return (($('key-' + p) || {}).value || '').trim(); })) {
+      showAlert('مفيش مفاتيح مضافة عندك عشان تتمسح.');
+      return;
+    }
+    if (!removeArmed) {
+      removeArmed = true;
+      btn.textContent = 'متأكد؟ امسح الكل';
+      btn.classList.add('armed');
+      showToast('اضغط تاني عشان تأكد المسح');
+      clearTimeout(removeArmed._t);
+      removeArmed._t = setTimeout(function () { removeArmed = false; btn.textContent = 'مسح الكل'; btn.classList.remove('armed'); }, 4000);
+      return;
+    }
+    removeArmed = false;
+    clearTimeout(removeArmed._t);
+    btn.textContent = 'مسح الكل';
+    btn.classList.remove('armed');
     ['gemini', 'groq', 'openrouter'].forEach(function (p) {
       setKey(p, '');
       try { localStorage.removeItem(LS.model(p)); } catch (e) {}
@@ -1079,6 +1209,8 @@
   }
 
   /* ---------------- الإقلاع ---------------- */
+  wireTabArrows();
+  autoGrow();
   updateBadges();
   elKeyHint.hidden = anyTextProvider();
   var kb = $('keyBanner');

@@ -331,3 +331,54 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:rgba(25
 .test-out.bad{color:#fca5a5}
 .key-banner{margin-bottom:10px}
 .key-banner button{width:100%;min-height:52px;border-radius:14px;border:1px solid rgba(251,191,36,.5);background:rgba(251,191,36,.12);color:#fde68a;font:inherit;font-weight:800;cursor:pointer}
+
+/* ---------- v13: توست النسخ ---------- */
+.toast{
+  position:fixed;left:50%;transform:translate(-50%,20px);
+  bottom:calc(18px + env(safe-area-inset-bottom));
+  background:#0f2a41;border:1px solid rgba(45,212,191,.55);color:var(--text);
+  padding:10px 18px;border-radius:999px;font-size:.9rem;font-weight:700;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;
+  transition:opacity .18s ease,transform .18s ease;z-index:60;max-width:88vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- v13: سطر نظام في الشات ---------- */
+.msg.sys{
+  background:rgba(251,191,36,.1);border:1px dashed rgba(251,191,36,.45);
+  border-radius:14px;padding:10px 14px;margin:6px 0;font-size:.88rem;color:#fde68a;
+  text-align:center;
+}
+.msg.sys .msg-body{white-space:pre-wrap}
+
+/* ---------- v13: صندوق الكتابة ثابت في الآخر ---------- */
+.composer{
+  position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));
+  z-index:20;
+  box-shadow:0 -6px 24px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.25);
+}
+.composer textarea{
+  min-height:96px;max-height:34vh;resize:none;overflow-y:hidden;
+}
+
+/* ---------- v13: شريط الأقسام بأسهم ---------- */
+.tabswrap{position:relative;display:block}
+.tabswrap .tabs{padding-left:30px;padding-right:30px;scroll-behavior:smooth}
+.tabswrap::before,.tabswrap::after{
+  content:"";position:absolute;top:0;bottom:8px;width:26px;pointer-events:none;z-index:2;opacity:0;transition:opacity .2s;
+}
+.tabswrap.scrollable::before{opacity:1;right:0;background:linear-gradient(to left,rgba(10,22,34,.95),rgba(10,22,34,0))}
+.tabswrap.scrollable::after{opacity:1;left:0;background:linear-gradient(to right,rgba(10,22,34,.95),rgba(10,22,34,0))}
+.tab-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:#12263a;border:1px solid rgba(45,212,191,.5);color:var(--accent);
+  font-size:18px;line-height:1;padding:0;cursor:pointer;
+}
+.tab-arrow.prev{right:2px}
+.tab-arrow.next{left:2px}
+
+/* ---------- v13: زرار المسح المسلّح ---------- */
+.btn.armed{
+  background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.7);color:#fecaca;
+}

@@ -1,14 +1,14 @@
 /* service worker — تخزين محلي للصفحة عشان تشتغل أوفلاين */
-var CACHE = 'team-v12';
+var CACHE = 'team-v13';
 var SHELL = [
   './',
   './index.html',
-  './styles.css?v=12',
+  './styles.css?v=13',
   './styles.css',
-  './app.js?v=12',
+  './app.js?v=13',
   './app.js',
   './manifest.webmanifest',
-  './sites.json?v=12',
+  './sites.json?v=13',
   './sites.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
