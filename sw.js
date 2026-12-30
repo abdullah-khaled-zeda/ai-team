@@ -1,5 +1,5 @@
 /* service worker — تخزين محلي للصفحة عشان تشتغل أوفلاين */
-var CACHE = 'team-v3';
+var CACHE = 'team-v4';
 var SHELL = [
   './',
   './index.html',
