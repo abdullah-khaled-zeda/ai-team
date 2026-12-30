@@ -1,5 +1,5 @@
 /* service worker — تخزين محلي للصفحة عشان تشتغل أوفلاين */
-var CACHE = 'team-v4';
+var CACHE = 'team-v5';
 var SHELL = [
   './',
   './index.html',
@@ -55,17 +55,16 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  // الملفات الثابتة: المخزن الأول مع تحديث في الخلفية
+  // الملفات الثابتة: جرّب الشبكة الأول (عشان التحديثات توصل)، ولو مفيش نت رجّع المخزن
   e.respondWith(
-    caches.match(req).then(function (cached) {
-      var network = fetch(req).then(function (res) {
-        if (res && res.status === 200) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        }
-        return res;
-      }).catch(function () { return cached; });
-      return cached || network;
+    fetch(req).then(function (res) {
+      if (res && res.status === 200) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(req).then(function (r) { return r || caches.match('./index.html'); });
     })
   );
 });
