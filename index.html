@@ -80,6 +80,12 @@
       <button id="btnSummarize" class="btn ghost">لخّص الخطة</button>
     </div>
   </section>
+
+  <details class="card paid">
+    <summary>مساعدين محتاجين مفتاح مدفوع (مش شغالين في الفريق)</summary>
+    <ul id="paidList"></ul>
+    <p class="hint">دول موجودين في السوق بجودة عالية، بس كلهم محتاجين كارت ورصيد مدفوع — عشان كده مش داخلين الفريق الشغال. الفريق بيشتغل على الموديلات المجانية بس.</p>
+  </details>
 </main>
 
 <footer>
@@ -97,6 +103,7 @@
         <input id="key-gemini" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="AIza…">
         <button class="btn ghost small toggle" data-for="gemini" type="button">إظهار</button>
       </div>
+      <select id="sel-gemini" class="modelsel" aria-label="موديل Gemini"></select>
       <p class="hint">مجاني من <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a> ← Create API key. بيدير الكتابة والتحليل والكود.</p>
     </div>
 
@@ -106,6 +113,7 @@
         <input id="key-groq" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="gsk_…">
         <button class="btn ghost small toggle" data-for="groq" type="button">إظهار</button>
       </div>
+      <select id="sel-groq" class="modelsel" aria-label="موديل Groq"></select>
       <p class="hint">مجاني من <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> ← Create API Key. سريع في الكود والصياغة.</p>
     </div>
 
@@ -115,6 +123,7 @@
         <input id="key-openrouter" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="sk-or-…">
         <button class="btn ghost small toggle" data-for="openrouter" type="button">إظهار</button>
       </div>
+      <select id="sel-openrouter" class="modelsel" aria-label="موديل OpenRouter"></select>
       <p class="hint">مجاني من <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> ← Create Key (الموديلات اللي آخرها <code>:free</code> ببلاش). ترجمة وصياغة وموديلات متنوعة.</p>
     </div>
 
@@ -122,6 +131,11 @@
       <div class="prov-head"><span class="prov-name">Pollinations — صور</span><span class="badge on">شغال دايمًا</span></div>
       <p class="hint">مش محتاج مفتاح ولا حساب. مساعد الصور والمصمم بيولّدوا صور من غير أي إعداد.</p>
     </div>
+
+    <details class="steps">
+      <summary>قايمة الموديلات المجانية لكل مزوّد</summary>
+      <div id="catalog" class="catalog"></div>
+    </details>
 
     <details class="steps">
       <summary>ملاحظات سريعة</summary>
