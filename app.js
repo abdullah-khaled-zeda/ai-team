@@ -22,6 +22,42 @@
   };
   var PAID = ['ChatGPT — OpenAI', 'Claude — Anthropic', 'Midjourney', 'DALL·E / Sora — OpenAI', 'Runway (فيديو)', 'ElevenLabs (صوت)'];
 
+  /* سجل المزوّدين: wired=true يعني اتوصّل فعليًا بالجروب، test=شكل اختبار المفتاح */
+  var REG = [
+    { id: 'gemini', name: 'Google Gemini', wired: true, keyUrl: 'https://aistudio.google.com/app/apikey', test: { url: 'https://generativelanguage.googleapis.com/v1beta/models?key=', style: 'query' } },
+    { id: 'groq', name: 'Groq', wired: true, keyUrl: 'https://console.groq.com/keys', test: { url: 'https://api.groq.com/openai/v1/models', style: 'bearer' } },
+    { id: 'openrouter', name: 'OpenRouter', wired: true, keyUrl: 'https://openrouter.ai/keys', test: { url: 'https://openrouter.ai/api/v1/key', style: 'bearer' } },
+    { id: 'openai', name: 'OpenAI (ChatGPT)', wired: true, keyUrl: 'https://platform.openai.com/api-keys', test: { url: 'https://api.openai.com/v1/models', style: 'bearer' } },
+    { id: 'anthropic', name: 'Anthropic (Claude)', wired: true, keyUrl: 'https://console.anthropic.com/settings/keys', test: { url: 'https://api.anthropic.com/v1/models', style: 'anthropic' } },
+    { id: 'mistral', name: 'Mistral', wired: true, keyUrl: 'https://console.mistral.ai/api-keys', test: { url: 'https://api.mistral.ai/v1/models', style: 'bearer' } },
+    { id: 'together', name: 'Together AI', wired: true, keyUrl: 'https://api.together.xyz/settings/api-keys', test: { url: 'https://api.together.xyz/v1/models', style: 'bearer' } },
+    { id: 'huggingface', name: 'Hugging Face', wired: true, keyUrl: 'https://huggingface.co/settings/tokens', test: { url: 'https://huggingface.co/api/whoami-v2', style: 'bearer' } },
+    { id: 'fireworks', name: 'Fireworks AI', wired: true, keyUrl: 'https://fireworks.ai/account/api-keys', test: { url: 'https://api.fireworks.ai/inference/v1/models', style: 'bearer' } },
+    { id: 'xai', name: 'xAI (Grok)', wired: true, keyUrl: 'https://console.x.ai', test: { url: 'https://api.x.ai/v1/models', style: 'bearer' } },
+    { id: 'perplexity', name: 'Perplexity', wired: true, keyUrl: 'https://www.perplexity.ai/settings/api', test: null },
+    { id: 'cohere', name: 'Cohere', wired: true, keyUrl: 'https://dashboard.cohere.com/api-keys', test: { url: 'https://api.cohere.com/v1/models', style: 'bearer' } },
+    { id: 'deepl', name: 'DeepL (ترجمة)', wired: false, keyUrl: 'https://www.deepl.com/pro-api', test: { url: 'https://api-free.deepl.com/v2/usage', style: 'deepl' } },
+    { id: 'elevenlabs', name: 'ElevenLabs (صوت)', wired: false, keyUrl: 'https://elevenlabs.io/app/settings/api-keys', test: { url: 'https://api.elevenlabs.io/v1/user', style: 'xi' } },
+    { id: 'stability', name: 'Stability AI (صور)', wired: false, keyUrl: 'https://platform.stability.ai/account/keys', test: { url: 'https://api.stability.ai/v1/user/account', style: 'bearer' } },
+    { id: 'replicate', name: 'Replicate (صور)', wired: false, keyUrl: 'https://replicate.com/account/api-tokens', test: { url: 'https://api.replicate.com/v1/account', style: 'bearer' } },
+    { id: 'ideogram', name: 'Ideogram (صور)', wired: false, keyUrl: 'https://ideogram.ai/manage-api', test: null },
+    { id: 'recraft', name: 'Recraft (صور)', wired: false, keyUrl: 'https://www.recraft.ai/profile/api', test: null },
+    { id: 'clipdrop', name: 'Clipdrop (صور)', wired: false, keyUrl: 'https://clipdrop.co/apis', test: null },
+    { id: 'fal', name: 'Fal.ai (صور)', wired: false, keyUrl: 'https://fal.ai/dashboard/keys', test: null },
+    { id: 'runware', name: 'Runware (صور)', wired: false, keyUrl: 'https://runware.ai', test: null },
+    { id: 'luma', name: 'Luma (فيديو)', wired: false, keyUrl: 'https://lumalabs.ai/dashboard/api-keys', test: null },
+    { id: 'runway', name: 'Runway (فيديو)', wired: false, keyUrl: 'https://dev.runwayml.com', test: null },
+    { id: 'pika', name: 'Pika (فيديو)', wired: false, keyUrl: 'https://pika.art', test: null },
+    { id: 'heygen', name: 'HeyGen (فيديو)', wired: false, keyUrl: 'https://app.heygen.com/settings/api', test: null },
+    { id: 'did', name: 'D-ID (فيديو)', wired: false, keyUrl: 'https://studio.d-id.com/account-settings', test: null },
+    { id: 'tavus', name: 'Tavus (فيديو)', wired: false, keyUrl: 'https://platform.tavus.io', test: null },
+    { id: 'deepgram', name: 'Deepgram (صوت)', wired: false, keyUrl: 'https://console.deepgram.com', test: null },
+    { id: 'assemblyai', name: 'AssemblyAI (صوت)', wired: false, keyUrl: 'https://www.assemblyai.com/dashboard/api-keys', test: null }
+  ];
+  var REG_BY = {};
+  REG.forEach(function (r) { REG_BY[r.id] = r; });
+  var TEXT_ORDER = ['gemini', 'groq', 'openrouter', 'openai', 'anthropic', 'mistral', 'together', 'huggingface', 'fireworks', 'xai', 'perplexity', 'cohere'];
+
   /* ---------------- الفريق ---------------- */
   var COMMON = 'قواعد الكتابة: اكتب بالعربي المصري الواضح (مش فصحى تقيلة). من ٩٠ لـ ١٨٠ كلمة. نقاط قصيرة، كل نقطة في سطر لوحدها. مفيش مقدمات ولا خاتمة ولا اعتذار. ابنِ على كلام اللي قبلك: كمّل عليه أو صحّح الغلط، ومتكررش نفس الكلام.';
 
@@ -74,8 +110,14 @@
   /* ---------------- تخزين ومفاتيح ---------------- */
   function getKey(p) { try { return (localStorage.getItem(LS.key(p)) || '').trim(); } catch (e) { return ''; } }
   function setKey(p, v) { try { v ? localStorage.setItem(LS.key(p), v) : localStorage.removeItem(LS.key(p)); } catch (e) {} }
-  function available(p) { return PROVIDERS[p].needsKey ? !!getKey(p) : true; }
-  function anyTextProvider() { return ['gemini', 'groq', 'openrouter'].some(available); }
+  function plabel(p) { return PROVIDERS[p] ? plabel(p) : (REG_BY[p] ? REG_BY[p].name : p); }
+  function available(p) {
+    if (p === 'pollinations') return true;
+    var r = REG_BY[p];
+    if (!r || !r.wired) return false;
+    return !!getKey(p);
+  }
+  function anyTextProvider() { return TEXT_ORDER.some(available); }
   function firstProvider(order) { for (var i = 0; i < order.length; i++) if (available(order[i])) return order[i]; return null; }
 
   function ApiError(status, code, message, provider) {
@@ -204,8 +246,22 @@
   };
   var OPENAI_CFG = {
     groq: { url: 'https://api.groq.com/openai/v1/chat/completions', models: 'https://api.groq.com/openai/v1/models' },
-    openrouter: { url: 'https://openrouter.ai/api/v1/chat/completions', models: 'https://openrouter.ai/api/v1/models' }
+    openrouter: { url: 'https://openrouter.ai/api/v1/chat/completions', models: 'https://openrouter.ai/api/v1/models' },
+    openai: { url: 'https://api.openai.com/v1/chat/completions', models: 'https://api.openai.com/v1/models' },
+    mistral: { url: 'https://api.mistral.ai/v1/chat/completions', models: 'https://api.mistral.ai/v1/models' },
+    together: { url: 'https://api.together.xyz/v1/chat/completions', models: 'https://api.together.xyz/v1/models' },
+    huggingface: { url: 'https://router.huggingface.co/v1/chat/completions', models: 'https://router.huggingface.co/v1/models' },
+    fireworks: { url: 'https://api.fireworks.ai/inference/v1/chat/completions', models: 'https://api.fireworks.ai/inference/v1/models' },
+    xai: { url: 'https://api.x.ai/v1/chat/completions', models: 'https://api.x.ai/v1/models' },
+    perplexity: { url: 'https://api.perplexity.ai/chat/completions', models: null }
   };
+  OPENAI_PREF.openai = ['gpt-4o-mini', 'gpt-4.1-mini', 'gpt-4o'];
+  OPENAI_PREF.mistral = ['mistral-small-latest', 'open-mistral-nemo', 'mistral-large-latest'];
+  OPENAI_PREF.together = ['meta-llama/Llama-3.3-70B-Instruct-Turbo', 'meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo'];
+  OPENAI_PREF.huggingface = ['meta-llama/Llama-3.3-70B-Instruct', 'Qwen/Qwen2.5-72B-Instruct'];
+  OPENAI_PREF.fireworks = ['accounts/fireworks/models/llama-v3p3-70b-instruct'];
+  OPENAI_PREF.xai = ['grok-3-mini', 'grok-2-latest'];
+  OPENAI_PREF.perplexity = ['sonar', 'sonar-pro'];
 
   function openaiOnce(provider, model, key, sys, user, maxTokens) {
     var cfg = OPENAI_CFG[provider];
@@ -245,7 +301,7 @@
 
     function step() {
       if (i >= tried.length) {
-        if (discovered) return Promise.reject(new ApiError(404, 'no_model', '', provider));
+        if (discovered || !cfg.models) return Promise.reject(new ApiError(404, 'no_model', '', provider));
         discovered = true;
         return withTimeout(fetch(cfg.models, { headers: { 'Authorization': 'Bearer ' + key } })
           .then(function (r) { return readJson(r, provider); })
@@ -273,14 +329,67 @@
     return step();
   }
 
+  function anthropicText(sys, user, maxTokens, preferred) {
+    var key = getKey('anthropic');
+    if (!key) return Promise.reject(new ApiError(0, 'no_key', '', 'anthropic'));
+    var models = [preferred || 'claude-3-5-haiku-latest', 'claude-3-5-sonnet-latest', 'claude-3-7-sonnet-latest'];
+    var i = 0;
+    function step() {
+      if (i >= models.length) return Promise.reject(new ApiError(404, 'no_model', '', 'anthropic'));
+      var model = models[i++];
+      var body = { model: model, max_tokens: maxTokens || 900, system: sys, messages: [{ role: 'user', content: user }] };
+      return withTimeout(fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+        body: JSON.stringify(body)
+      }).then(function (r) { return readJson(r, 'anthropic'); }).then(function (d) {
+        var t = (d.content || []).filter(function (x) { return x.type === 'text'; }).map(function (x) { return x.text; }).join('').trim();
+        if (!t) throw new ApiError(0, 'api', 'empty', 'anthropic');
+        return { text: t, model: model };
+      }), 60000, 'anthropic').catch(function (e) {
+        if (e.status === 404 || (e.status === 400 && /model/i.test(e.message || ''))) return step();
+        throw e;
+      });
+    }
+    return step();
+  }
+
+  function cohereText(sys, user, maxTokens, preferred) {
+    var key = getKey('cohere');
+    if (!key) return Promise.reject(new ApiError(0, 'no_key', '', 'cohere'));
+    var models = [preferred || 'command-r-plus-08-2024', 'command-r-08-2024', 'command-a-03-2025'];
+    var i = 0;
+    function step() {
+      if (i >= models.length) return Promise.reject(new ApiError(404, 'no_model', '', 'cohere'));
+      var model = models[i++];
+      var body = { model: model, messages: [{ role: 'system', content: sys }, { role: 'user', content: user }], max_tokens: maxTokens || 900 };
+      return withTimeout(fetch('https://api.cohere.com/v2/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+        body: JSON.stringify(body)
+      }).then(function (r) { return readJson(r, 'cohere'); }).then(function (d) {
+        var t = (d.message && d.message.content ? d.message.content.map(function (x) { return x.text || ''; }).join('') : '').trim();
+        if (!t) throw new ApiError(0, 'api', 'empty', 'cohere');
+        return { text: t, model: model };
+      }), 60000, 'cohere').catch(function (e) {
+        if (e.status === 404 || (e.status === 400 && /model/i.test(e.message || ''))) return step();
+        throw e;
+      });
+    }
+    return step();
+  }
+
   function callText(provider, sys, user, maxTokens, preferred) {
     if (provider === 'gemini') return geminiText(sys, user, maxTokens, preferred);
-    if (provider === 'groq' || provider === 'openrouter') return openaiText(provider, sys, user, maxTokens, preferred);
+    if (provider === 'anthropic') return anthropicText(sys, user, maxTokens, preferred);
+    if (provider === 'cohere') return cohereText(sys, user, maxTokens, preferred);
+    if (OPENAI_CFG[provider]) return openaiText(provider, sys, user, maxTokens, preferred);
     return Promise.reject(new ApiError(0, 'no_key', '', provider));
   }
 
   function callWithProviders(order, sys, user, maxTokens, models) {
     var usable = order.filter(available);
+    if (!usable.length) usable = TEXT_ORDER.filter(available);
     if (!usable.length) return Promise.reject(new ApiError(0, 'no_key'));
     function pass() {
       var lastErr = null, i = 0;
@@ -418,7 +527,7 @@
     } else if (isInst) {
       head = '<div class="msg-head"><span class="msg-av">⚡</span><span class="msg-name">Instinct — عبدالله</span><span class="msg-time">' + timeOf(m.ts) + '</span></div>';
     } else if (meta) {
-      var tag = m.provider ? (PROVIDERS[m.provider] ? PROVIDERS[m.provider].label : m.provider) + (m.model ? ' · ' + m.model.replace(/:free$/, ' (مجاني)') : '') : '';
+      var tag = m.provider ? (plabel(m.provider)) + (m.model ? ' · ' + m.model.replace(/:free$/, ' (مجاني)') : '') : '';
       head = '<div class="msg-head"><span class="msg-av">' + meta.emoji + '</span><span class="msg-name">' + esc(meta.name) + '</span>' +
         (tag ? '<span class="msg-tag">' + esc(tag) + '</span>' : '') +
         '<span class="msg-time">' + timeOf(m.ts) + '</span></div>';
@@ -538,7 +647,7 @@
   var PLAN_SYSTEM = 'انت مدير المشروع اللي بيقفل النقاش. اقرا المحادثة كلها واكتب في الجروب خطة واحدة بالشكل ده بالظبط: «الهدف:» سطر. «الخطوات:» خطوات مرقّمة وكل خطوة جنبها المسؤول بين قوسين. «مين عمل ايه:» سطر قصير لكل مساعد شارك. «محتاج قرار منك:» ٢–٤ أسئلة مباشرة. عربي مصري واضح، ١٥٠–٢٥٠ كلمة، مفيش كلام تاني.';
 
   function needText(order) {
-    return order.filter(function (p) { return PROVIDERS[p].needsKey; }).map(function (p) { return PROVIDERS[p].label; }).join(' / ');
+    return order.filter(function (p) { return REG_BY[p] && REG_BY[p].wired; }).map(function (p) { return plabel(p); }).join(' / ');
   }
 
   function pushMsg(m) {
@@ -662,7 +771,7 @@
     if (cat && !cat.dataset.done) {
       var html = '';
       ['gemini', 'groq', 'openrouter'].forEach(function (p) {
-        html += '<p class="cat-head">' + PROVIDERS[p].label + ' <span class="cat-note">(محتاج مفتاح)</span></p><ul class="cat-list">';
+        html += '<p class="cat-head">' + plabel(p) + ' <span class="cat-note">(محتاج مفتاح)</span></p><ul class="cat-list">';
         MODELS[p].forEach(function (m) { html += '<li><code>' + m + '</code></li>'; });
         html += '</ul>';
       });
@@ -699,7 +808,7 @@
     ['gemini', 'groq', 'openrouter'].forEach(function (p) {
       var m = '';
       try { m = localStorage.getItem(LS.model(p)) || ''; } catch (e) {}
-      if (m) parts.push(PROVIDERS[p].label + ': ' + m);
+      if (m) parts.push(plabel(p) + ': ' + m);
     });
     fillCatalog();
     elModelInfo.textContent = parts.length ? 'الموديلات المستخدمة — ' + parts.join(' · ') : '';
@@ -711,6 +820,115 @@
     elSheet.hidden = true;
     document.body.style.overflow = '';
     elKeyHint.hidden = anyTextProvider();
+  }
+
+  /* ---------------- المفاتيح ---------------- */
+  function maskKey(k) { return k ? k.slice(0, 4) + '••••••' + k.slice(-4) : ''; }
+
+  function keyBlock(id, compact) {
+    var r = REG_BY[id];
+    if (!r) return '';
+    var k = getKey(id);
+    var out = '<div class="site-key' + (compact ? ' compact' : '') + '">';
+    if (k) {
+      out += '<div class="keyline"><span class="keymask">' + esc(maskKey(k)) + '</span>' +
+        '<button class="mini" type="button" data-test="' + id + '">اختبر</button>' +
+        '<button class="mini" type="button" data-clear="' + id + '">امسح</button></div>';
+    } else {
+      out += '<div class="keyline"><input id="kp-' + id + '" class="keyinput" type="password" autocomplete="off" spellcheck="false" placeholder="مفتاح API — اختياري">' +
+        '<button class="mini" type="button" data-save="' + id + '">حفظ</button></div>';
+    }
+    out += '<p class="test-out" id="out-' + id + '"></p></div>';
+    return out;
+  }
+
+  function wireKeyBlock(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('[data-save]'), function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-save');
+        var inp = $('kp-' + id);
+        var v = (inp && inp.value || '').trim();
+        if (!v || v.length < 8) { setOut(id, 'المفتاح قصير أوي — اتأكد إنك نسخته كله.', true); return; }
+        setKey(id, v);
+        setOut(id, 'اتحفظ على جهازك ✓', false);
+        renderKeys(); renderChat(); updateBadges(); renderMembers();
+        showCategory(currentCat);
+      });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-clear]'), function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-clear');
+        setKey(id, '');
+        try { localStorage.removeItem(LS.model(id)); } catch (e) {}
+        setOut(id, 'اتمسح.', false);
+        renderKeys(); renderChat(); updateBadges(); renderMembers();
+        showCategory(currentCat);
+      });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-test]'), function (b) {
+      b.addEventListener('click', function () { testKey(b.getAttribute('data-test')); });
+    });
+  }
+
+  function setOut(id, msg, bad) {
+    var el = $('out-' + id);
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'test-out' + (bad ? ' bad' : ' ok');
+  }
+
+  async function testKey(id) {
+    var r = REG_BY[id];
+    var k = getKey(id);
+    if (!k) { setOut(id, 'مفيش مفتاح محفوظ.', true); return; }
+    if (!r.test) { setOut(id, 'المزوّد ده مفيهوش اختبار جاهز — الخانة محفوظة بس.', true); return; }
+    setOut(id, 'بختبر…', false);
+    var url = r.test.url, headers = {};
+    if (r.test.style === 'query') url = url + encodeURIComponent(k);
+    else if (r.test.style === 'bearer') headers['Authorization'] = 'Bearer ' + k;
+    else if (r.test.style === 'anthropic') { headers['x-api-key'] = k; headers['anthropic-version'] = '2023-06-01'; headers['anthropic-dangerous-direct-browser-access'] = 'true'; }
+    else if (r.test.style === 'deepl') headers['Authorization'] = 'DeepL-Auth-Key ' + k;
+    else if (r.test.style === 'xi') headers['xi-api-key'] = k;
+    try {
+      var res = await withTimeout(fetch(url, { headers: headers }), 20000, id);
+      if (res.ok) { setOut(id, '✓ المفتاح شغال.', false); }
+      else {
+        var body = await res.text();
+        var msg = '';
+        try { var j = JSON.parse(body); msg = (j.error && (j.error.message || j.error.code)) || j.message || ''; } catch (e) { msg = body.slice(0, 120); }
+        setOut(id, '✗ فشل (' + res.status + '): ' + (msg || 'المفتاح مرفوض'), true);
+      }
+    } catch (e) {
+      setOut(id, '✗ مش قادر أوصل: ' + (e && e.code === 'timeout' ? 'الطلب اتأخر' : 'خطأ شبكة'), true);
+    }
+  }
+
+  function renderKeys() {
+    var el = $('panelKeys');
+    if (!el) return;
+    var saved = REG.filter(function (r) { return !!getKey(r.id); }).length;
+    var wired = REG.filter(function (r) { return r.wired && getKey(r.id); }).length;
+    var html = '<p class="dir-head">' + saved + ' مفتاح محفوظ من ' + REG.length + ' مزوّد · ' + wired + ' منهم متوصّلين بالجروب. كل المفاتيح على جهازك في المتصفح (localStorage) — مفيش سيرفر ومفيش رفع لأي مكان، ومش بتظهر تاني بعد الحفظ.</p>';
+    html += '<div class="row"><button class="btn ghost" id="clearAllKeys" type="button">امسح كل المفاتيح</button></div>';
+    REG.forEach(function (r) {
+      var k = getKey(r.id);
+      html += '<div class="prov"><div class="prov-head"><span class="prov-name">' + esc(r.name) + '</span>' +
+        '<span class="badge' + (k ? ' on' : '') + '">' + (k ? 'متحفظ' : 'فاضي') + '</span></div>';
+      if (k) {
+        html += '<p class="hint">' + (r.wired ? 'متوصّل بالجروب ✓' : 'خانة مفتاح بس — لسه مش متوصّل بالجروب') + ' · <a href="' + esc(r.keyUrl) + '" target="_blank" rel="noopener">صفحة المفاتيح</a></p>';
+      } else {
+        html += '<p class="hint"><a href="' + esc(r.keyUrl) + '" target="_blank" rel="noopener">جيب المفتاح من هنا</a>' + (r.wired ? ' · متوصّل بالجروب' : ' · مش متوصّل') + '</p>';
+      }
+      html += keyBlock(r.id, false) + '</div>';
+    });
+    el.innerHTML = html;
+    wireKeyBlock(el);
+    var ca = $('clearAllKeys');
+    if (ca) ca.addEventListener('click', function () {
+      REG.forEach(function (r) { setKey(r.id, ''); try { localStorage.removeItem(LS.model(r.id)); } catch (e) {} });
+      renderKeys(); renderChat(); updateBadges(); renderMembers();
+      showCategory(currentCat);
+    });
   }
 
   /* ---------------- دليل المواقع ---------------- */
@@ -737,18 +955,24 @@
         html += '<button class="tab" data-cat="' + esc(c.id) + '" type="button">' + esc(c.name) + '</button>';
       });
     }
+    html += '<button class="tab" data-cat="keys" type="button">المفاتيح 🔑</button>';
     nav.innerHTML = html;
     Array.prototype.forEach.call(nav.querySelectorAll('.tab'), function (b) {
       b.addEventListener('click', function () { showCategory(b.getAttribute('data-cat')); });
     });
   }
 
+  var currentCat = 'team';
   function showCategory(id) {
+    currentCat = id;
+    var keysPanel = $('panelKeys');
     var nav = $('tabs');
     Array.prototype.forEach.call(nav.querySelectorAll('.tab'), function (b) {
       b.classList.toggle('on', b.getAttribute('data-cat') === id);
     });
     var team = $('panelTeam'), dir = $('panelDir');
+    if (keysPanel) keysPanel.hidden = true;
+    if (id === 'keys') { team.hidden = true; dir.hidden = true; if (keysPanel) { keysPanel.hidden = false; renderKeys(); } window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (id === 'team' || !SITES) { team.hidden = false; dir.hidden = true; window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     var cat = SITES.categories.filter(function (c) { return c.id === id; })[0];
     if (!cat) { team.hidden = false; dir.hidden = true; return; }
@@ -761,13 +985,17 @@
     html += '<p class="dir-line">' + esc(line) + '</p>';
     cat.items.forEach(function (it) {
       var tag = it.paid ? '<span class="site-tag paid">مدفوع</span>' : '<span class="site-tag free">مجاني</span>';
-      html += '<a class="site" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
+      var noteTxt = (it.paid ? 'محتاج اشتراك مدفوع' : 'مجاني أو ليه خطة مجانية') + (it.provider ? '' : ' · مفيش مفتاح — الموقع بس');
+      html += '<div class="site-card">' +
+        '<a class="site" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
         '<span class="site-main"><span class="site-name">' + esc(it.name) + tag + '</span>' +
-        '<span class="site-note">' + esc(it.paid ? 'محتاج اشتراك مدفوع' : 'مجاني أو ليه خطة مجانية') + '</span></span>' +
-        '<span class="site-go" aria-hidden="true">↗</span></a>';
+        '<span class="site-note">' + esc(noteTxt) + '</span></span>' +
+        '<span class="site-go" aria-hidden="true">↗</span></a>' +
+        (it.provider ? keyBlock(it.provider, true) : '') + '</div>';
     });
     html += '<p class="dir-foot">كل لينكات رسمية اتأكدت منها بنفسي.</p>';
     dir.innerHTML = html;
+    wireKeyBlock(dir);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -797,7 +1025,7 @@
       var el = $('key-' + p);
       var v = (el.value || '').trim();
       if (!v) { setKey(p, ''); return; }
-      if (/\s/.test(v) || v.length < 15) { problems.push(PROVIDERS[p].label); return; }
+      if (/\s/.test(v) || v.length < 15) { problems.push(plabel(p)); return; }
       if (v !== getKey(p)) { setKey(p, v); try { localStorage.removeItem(LS.model(p)); } catch (e) {} }
     });
     ['gemini', 'groq', 'openrouter'].forEach(function (p) {
