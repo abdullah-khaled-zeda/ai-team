@@ -754,17 +754,19 @@
     if (!cat) { team.hidden = false; dir.hidden = true; return; }
     team.hidden = true; dir.hidden = false;
     var total = SITES.categories.reduce(function (n, c) { return n + c.items.length; }, 0);
+    var freeN = cat.items.filter(function (i) { return !i.paid; }).length;
+    var paidN = cat.items.length - freeN;
+    var line = paidN === 0 ? 'كله مجاني أو ليه خطة مجانية.' : freeN === 0 ? 'مدفوع بس.' : 'فيه مجاني ومدفوع — اللي مكتوب عليه «مدفوع» محتاج اشتراك.';
     var html = '<p class="dir-head">' + cat.items.length + ' أداة في «' + esc(cat.name) + '» · الإجمالي ' + total + ' أداة في ' + SITES.categories.length + ' أقسام. كل زرار بيفتح الموقع الرسمي في تاب جديد.</p>';
+    html += '<p class="dir-line">' + esc(line) + '</p>';
     cat.items.forEach(function (it) {
-      var paid = /مدفوع/.test(it.note);
-      var free = !paid && /مجاني/.test(it.note);
-      var tag = paid ? '<span class="site-tag paid">مدفوع</span>' : free ? '<span class="site-tag free">مجاني</span>' : '';
+      var tag = it.paid ? '<span class="site-tag paid">مدفوع</span>' : '<span class="site-tag free">مجاني</span>';
       html += '<a class="site" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
         '<span class="site-main"><span class="site-name">' + esc(it.name) + tag + '</span>' +
-        '<span class="site-note">' + esc(it.note) + '</span></span>' +
+        '<span class="site-note">' + esc(it.paid ? 'محتاج اشتراك مدفوع' : 'مجاني أو ليه خطة مجانية') + '</span></span>' +
         '<span class="site-go" aria-hidden="true">↗</span></a>';
     });
-    html += '<p class="dir-foot">كلهم ليهم استخدام مجاني أو خطة مجانية.</p>';
+    html += '<p class="dir-foot">كل لينكات رسمية اتأكدت منها بنفسي.</p>';
     dir.innerHTML = html;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
