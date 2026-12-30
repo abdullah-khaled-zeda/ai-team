@@ -71,28 +71,52 @@
 <div id="sheet" class="sheet" hidden>
   <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <h2 id="sheetTitle">الإعدادات</h2>
+    <p class="hint">ضيف أي مفتاح عندك. اللي مش هتحطه، مساعدينه هيظهروا «مش مفعّل» بدل ما الصفحة تبوظ. مساعد الصور شغال من غير أي مفتاح.</p>
 
-    <label for="apiKey">مفتاح Gemini المجاني</label>
-    <div class="keyrow">
-      <input id="apiKey" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="AIza…">
-      <button id="btnToggleKey" class="btn ghost small" type="button">إظهار</button>
+    <div class="prov">
+      <div class="prov-head"><span class="prov-name">Gemini</span><span class="badge" id="badge-gemini">مش مفعّل</span></div>
+      <div class="keyrow">
+        <input id="key-gemini" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="AIza…">
+        <button class="btn ghost small toggle" data-for="gemini" type="button">إظهار</button>
+      </div>
+      <p class="hint">مجاني من <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a> ← Create API key. بيدير الكتابة والتحليل والكود.</p>
     </div>
-    <p class="hint">المفتاح بيتخزن في المتصفح على جهازك بس (localStorage). مفيش سيرفر ومفيش حد بيشوفه.</p>
 
-    <details class="steps" open>
-      <summary>منين أجيب المفتاح؟ (خطوات قصيرة على الموبايل)</summary>
+    <div class="prov">
+      <div class="prov-head"><span class="prov-name">Groq</span><span class="badge" id="badge-groq">مش مفعّل</span></div>
+      <div class="keyrow">
+        <input id="key-groq" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="gsk_…">
+        <button class="btn ghost small toggle" data-for="groq" type="button">إظهار</button>
+      </div>
+      <p class="hint">مجاني من <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> ← Create API Key. سريع في الكود والصياغة.</p>
+    </div>
+
+    <div class="prov">
+      <div class="prov-head"><span class="prov-name">OpenRouter</span><span class="badge" id="badge-openrouter">مش مفعّل</span></div>
+      <div class="keyrow">
+        <input id="key-openrouter" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="sk-or-…">
+        <button class="btn ghost small toggle" data-for="openrouter" type="button">إظهار</button>
+      </div>
+      <p class="hint">مجاني من <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> ← Create Key (الموديلات اللي آخرها <code>:free</code> ببلاش). ترجمة وصياغة وموديلات متنوعة.</p>
+    </div>
+
+    <div class="prov">
+      <div class="prov-head"><span class="prov-name">Pollinations — صور</span><span class="badge on">شغال دايمًا</span></div>
+      <p class="hint">مش محتاج مفتاح ولا حساب. مساعد الصور والمصمم بيولّدوا صور من غير أي إعداد.</p>
+    </div>
+
+    <details class="steps">
+      <summary>ملاحظات سريعة</summary>
       <ol>
-        <li>افتح <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a> وسجّل دخول بحساب جوجل.</li>
-        <li>اضغط «Create API key» واختار مشروع.</li>
-        <li>انسخ المفتاح اللي هيظهر (بيبدأ بـ AIza).</li>
-        <li>ارجع هنا، الزقه في الخانة اللي فوق، واضغط «حفظ».</li>
+        <li>المفاتيح بتتخزن على جهازك في المتصفح بس (localStorage). مفيش سيرفر ومفيش حد بيشوفها.</li>
+        <li>ChatGPT مش موجود: OpenAI محتاج رصيد مدفوع وكارت، فالفريق بيستخدم البدائل المجانية دي.</li>
+        <li>لو ظهرت رسالة «الحصة خلصت»، استنى شوية أو ضيف مفتاح تاني من مزوّد تاني.</li>
       </ol>
-      <p class="hint">مجاني للاستخدام الخفيف. لو ظهرت رسالة إن الحصة خلصت، استنى شوية أو استخدم مفتاح تاني.</p>
     </details>
 
     <div class="row">
-      <button id="btnSaveKey" class="btn primary">حفظ</button>
-      <button id="btnRemoveKey" class="btn ghost">مسح المفتاح</button>
+      <button id="btnSaveKeys" class="btn primary">حفظ المفاتيح</button>
+      <button id="btnRemoveKey" class="btn ghost">مسح الكل</button>
     </div>
     <div class="row">
       <button id="btnCloseSheet" class="btn ghost">إغلاق</button>
