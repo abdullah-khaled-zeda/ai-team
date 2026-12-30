@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فريق المساعدين</title>
+<meta name="description" content="أربعة مساعدين ذكاء اصطناعي يشتغلوا مع بعض على طلبك: مدير مشروع، مهندس، محاسب، مسوّق — وفي الآخر خطة واحدة.">
+<meta name="theme-color" content="#0a1622">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="فريق المساعدين">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<div id="offlineBar" class="offline-bar" hidden>مفيش نت — الصفحة شغالة أوفلاين، بس الفريق محتاج نت عشان يرد.</div>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">🤝</div>
+    <div class="brand-text">
+      <h1>فريق المساعدين</h1>
+      <p class="sub">٤ مساعدين · طلب واحد · خطة واحدة</p>
+    </div>
+  </div>
+  <button id="btnSettings" class="icon-btn" aria-label="الإعدادات" title="الإعدادات">⚙️</button>
+</header>
+
+<div class="team-strip" aria-hidden="true">
+  <span class="chip pm">🧭 مدير المشروع</span>
+  <span class="chip eng">🛠️ المهندس</span>
+  <span class="chip acc">📊 المحاسب</span>
+  <span class="chip mkt">📣 المسوّق</span>
+</div>
+
+<main>
+  <section class="card composer">
+    <label for="req">اكتب طلبك مرة واحدة</label>
+    <textarea id="req" rows="4" placeholder="مثال: عايز أفتح ورشة خراطة صغيرة، معايا ٥٠ ألف ومحتاج أعرف أبدأ إزاي…"></textarea>
+    <div class="row">
+      <button id="btnRun" class="btn primary">شغّل الفريق</button>
+      <button id="btnClear" class="btn ghost" hidden>طلب جديد</button>
+    </div>
+    <p id="keyHint" class="hint warn" hidden>
+      محتاج تضيف مفتاح Gemini المجاني الأول.
+      <button id="btnOpenSetup" class="link" type="button">افتح الإعدادات</button>
+    </p>
+    <p id="installHint" class="hint" hidden>
+      <button id="btnInstall" class="link" type="button">ثبّت التطبيق على الشاشة الرئيسية</button>
+    </p>
+  </section>
+
+  <section id="progress" class="progress" hidden>
+    <span class="spinner" aria-hidden="true"></span>
+    <span id="progressText">بجهّز الفريق…</span>
+  </section>
+
+  <div id="alertBox" class="alert" hidden></div>
+
+  <section id="results"></section>
+</main>
+
+<footer>
+  <p>كل حاجة بتتخزن على جهازك بس · مفيش سيرفر · شغال أوفلاين</p>
+</footer>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <h2 id="sheetTitle">الإعدادات</h2>
+
+    <label for="apiKey">مفتاح Gemini المجاني</label>
+    <div class="keyrow">
+      <input id="apiKey" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="AIza…">
+      <button id="btnToggleKey" class="btn ghost small" type="button">إظهار</button>
+    </div>
+    <p class="hint">المفتاح بيتخزن في المتصفح على جهازك بس (localStorage). مفيش سيرفر ومفيش حد بيشوفه.</p>
+
+    <details class="steps" open>
+      <summary>منين أجيب المفتاح؟ (خطوات قصيرة على الموبايل)</summary>
+      <ol>
+        <li>افتح <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a> وسجّل دخول بحساب جوجل.</li>
+        <li>اضغط «Create API key» واختار مشروع.</li>
+        <li>انسخ المفتاح اللي هيظهر (بيبدأ بـ AIza).</li>
+        <li>ارجع هنا، الزقه في الخانة اللي فوق، واضغط «حفظ».</li>
+      </ol>
+      <p class="hint">مجاني للاستخدام الخفيف. لو ظهرت رسالة إن الحصة خلصت، استنى شوية أو استخدم مفتاح تاني.</p>
+    </details>
+
+    <div class="row">
+      <button id="btnSaveKey" class="btn primary">حفظ</button>
+      <button id="btnRemoveKey" class="btn ghost">مسح المفتاح</button>
+    </div>
+    <div class="row">
+      <button id="btnCloseSheet" class="btn ghost">إغلاق</button>
+    </div>
+    <p id="modelInfo" class="hint"></p>
+  </div>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
