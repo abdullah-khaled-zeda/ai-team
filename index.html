@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>فريق المساعدين</title>
-<meta name="description" content="فريق مساعدين ذكاء اصطناعي على طلب واحد: مدير مشروع، كود، محاسب، مسوّق، كاتب، مترجم، فيديو، مصمم، صور — بيتكلموا مع بعض ويطلعوا خطة واحدة.">
+<meta name="description" content="جروب شات فيه فريق مساعدين ذكاء اصطناعي بيتكلموا مع بعض على طلبك، وفي الآخر خطة واحدة — وكل أداة AI موجودة في دليل جوه الصفحة.">
 <meta name="theme-color" content="#0a1622">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
@@ -24,72 +24,51 @@
     <div class="logo" aria-hidden="true">🤝</div>
     <div class="brand-text">
       <h1>فريق المساعدين</h1>
-      <p class="sub">١٠ مساعدين + Instinct · طلب واحد · خطة واحدة</p>
+      <p class="sub">جروب واحد · ١٠ مساعدين + Instinct · خطة واحدة</p>
     </div>
   </div>
   <button id="btnSettings" class="icon-btn" aria-label="الإعدادات" title="الإعدادات">⚙️</button>
 </header>
 
-<div class="team-strip" aria-hidden="true">
-  <span class="chip pm">🧭 مدير المشروع</span>
-  <span class="chip eng">🛠️ كود</span>
-  <span class="chip acc">📊 محاسب</span>
-  <span class="chip mkt">📣 مسوّق</span>
-  <span class="chip writer">✍️ كتابة</span>
-  <span class="chip trans">🌐 ترجمة</span>
-  <span class="chip kimi">🧠 Kimi</span>
-  <span class="chip video">🎬 فيديو</span>
-  <span class="chip design">🎨 تصميم</span>
-  <span class="chip img">🖼️ صور</span>
-  <span class="chip instinct">⚡ Instinct</span>
-</div>
-
 <main>
   <nav id="tabs" class="tabs" aria-label="أقسام الصفحة"></nav>
+
   <div id="panelTeam">
-  <section class="card composer">
-    <label for="req">اكتب طلبك مرة واحدة</label>
-    <textarea id="req" rows="4" placeholder="مثال: عايز أفتح ورشة خراطة صغيرة، معايا ٥٠ ألف ومحتاج أعرف أبدأ إزاي…"></textarea>
-    <div class="row">
-      <button id="btnRun" class="btn primary">شغّل الفريق</button>
-      <button id="btnClear" class="btn ghost" hidden>امسح الجلسة</button>
-    </div>
-    <p id="keyHint" class="hint warn" hidden>
-      محتاج تضيف مفتاح واحد على الأقل (Gemini أو Groq أو OpenRouter).
-      <button id="btnOpenSetup" class="link" type="button">افتح الإعدادات</button>
-    </p>
-    <p id="installHint" class="hint" hidden>
-      <button id="btnInstall" class="link" type="button">ثبّت التطبيق على الشاشة الرئيسية</button>
-    </p>
-  </section>
+    <section id="members" class="members" aria-label="أعضاء الجروب"></section>
 
-  <section id="progress" class="progress" hidden>
-    <span class="spinner" aria-hidden="true"></span>
-    <span id="progressText">بجهّز الفريق…</span>
-  </section>
+    <section id="chat" class="chat" aria-live="polite"></section>
 
-  <div id="alertBox" class="alert" hidden></div>
+    <section class="card composer">
+      <label for="msg">اكتب في الجروب</label>
+      <textarea id="msg" rows="3" placeholder="اكتب طلبك أو أي حاجة للفريق… كلهم هيشوفوها ويردوا عليها واحد ورا التاني."></textarea>
+      <div class="row">
+        <button id="btnSend" class="btn primary">ابعت للفريق</button>
+        <button id="btnStop" class="btn ghost" hidden>وقف</button>
+        <button id="btnClear" class="btn ghost" hidden>امسح الجلسة</button>
+      </div>
+      <p id="keyHint" class="hint warn" hidden>
+        محتاج تضيف مفتاح واحد على الأقل (Gemini أو Groq أو OpenRouter).
+        <button id="btnOpenSetup" class="link" type="button">افتح الإعدادات</button>
+      </p>
+      <p id="installHint" class="hint" hidden>
+        <button id="btnInstall" class="link" type="button">ثبّت التطبيق على الشاشة الرئيسية</button>
+      </p>
+    </section>
 
-  <section id="feed" class="feed"></section>
+    <section id="progress" class="progress" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="progressText">بجهّز الفريق…</span>
+    </section>
 
-  <section id="followup" class="card followup" hidden>
-    <label for="msg">كمّل معاهم</label>
-    <textarea id="msg" rows="2" placeholder="اكتب حاجة للفريق — رأيك، تصحيح، أو سؤال… وهيشوفوها كرسالة منك."></textarea>
-    <div class="row">
-      <button id="btnSend" class="btn primary">ابعتها للفريق</button>
-    </div>
-    <div class="row">
-      <button id="btnDebate" class="btn ghost">خليهم يتناقشوا</button>
-      <button id="btnSummarize" class="btn ghost">لخّص الخطة</button>
-    </div>
-  </section>
+    <div id="alertBox" class="alert" hidden></div>
 
-  <details class="card paid">
-    <summary>مساعدين محتاجين مفتاح مدفوع (مش شغالين في الفريق)</summary>
-    <ul id="paidList"></ul>
-    <p class="hint">دول موجودين في السوق بجودة عالية، بس كلهم محتاجين كارت ورصيد مدفوع — عشان كده مش داخلين الفريق الشغال. الفريق بيشتغل على الموديلات المجانية بس.</p>
-  </details>
+    <details class="card paid">
+      <summary>مساعدين محتاجين مفتاح مدفوع (مش شغالين في الفريق)</summary>
+      <ul id="paidList"></ul>
+      <p class="hint">دول موجودين في السوق بجودة عالية، بس كلهم محتاجين كارت ورصيد مدفوع — عشان كده مش داخلين الفريق الشغال. الفريق بيشتغل على الموديلات المجانية بس.</p>
+    </details>
   </div>
+
   <section id="panelDir" class="dir" hidden></section>
 </main>
 
@@ -109,7 +88,7 @@
         <button class="btn ghost small toggle" data-for="gemini" type="button">إظهار</button>
       </div>
       <select id="sel-gemini" class="modelsel" aria-label="موديل Gemini"></select>
-      <p class="hint">مجاني من <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a> ← Create API key. بيدير الكتابة والتحليل والكود.</p>
+      <p class="hint">مجاني من <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a> ← Create API key.</p>
     </div>
 
     <div class="prov">
@@ -119,7 +98,7 @@
         <button class="btn ghost small toggle" data-for="groq" type="button">إظهار</button>
       </div>
       <select id="sel-groq" class="modelsel" aria-label="موديل Groq"></select>
-      <p class="hint">مجاني من <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> ← Create API Key. سريع في الكود والصياغة.</p>
+      <p class="hint">مجاني من <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> ← Create API Key.</p>
     </div>
 
     <div class="prov">
@@ -129,7 +108,7 @@
         <button class="btn ghost small toggle" data-for="openrouter" type="button">إظهار</button>
       </div>
       <select id="sel-openrouter" class="modelsel" aria-label="موديل OpenRouter"></select>
-      <p class="hint">مجاني من <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> ← Create Key (الموديلات اللي آخرها <code>:free</code> ببلاش). ترجمة وصياغة وموديلات متنوعة.</p>
+      <p class="hint">مجاني من <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> ← Create Key (موديلات <code>:free</code> ببلاش، منها Kimi و GLM و DeepSeek و Qwen).</p>
     </div>
 
     <div class="prov">
@@ -146,7 +125,7 @@
       <summary>ملاحظات سريعة</summary>
       <ol>
         <li>المفاتيح بتتخزن على جهازك في المتصفح بس (localStorage). مفيش سيرفر ومفيش حد بيشوفها.</li>
-        <li>ChatGPT مش موجود: OpenAI محتاج رصيد مدفوع وكارت، فالفريق بيستخدم البدائل المجانية دي.</li>
+        <li>ChatGPT مش موجود كمساعد شغال: OpenAI محتاج رصيد مدفوع وكارت — موجود بس في دليل المواقع كزرار بيفتح موقعه.</li>
         <li>لو ظهرت رسالة «الحصة خلصت»، استنى شوية أو ضيف مفتاح من مزوّد تاني.</li>
       </ol>
     </details>
