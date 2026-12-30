@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>فريق المساعدين</title>
-<meta name="description" content="فريق مساعدين ذكاء اصطناعي على طلب واحد: مدير مشروع، كود، محاسب، مسوّق، كاتب، مترجم، فيديو، مصمم، صور — وفي الآخر خطة واحدة.">
+<meta name="description" content="فريق مساعدين ذكاء اصطناعي على طلب واحد: مدير مشروع، كود، محاسب، مسوّق، كاتب، مترجم، فيديو، مصمم، صور — بيتكلموا مع بعض ويطلعوا خطة واحدة.">
 <meta name="theme-color" content="#0a1622">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
@@ -52,7 +52,7 @@
       <button id="btnClear" class="btn ghost" hidden>طلب جديد</button>
     </div>
     <p id="keyHint" class="hint warn" hidden>
-      محتاج تضيف مفتاح Gemini المجاني الأول.
+      محتاج تضيف مفتاح واحد على الأقل (Gemini أو Groq أو OpenRouter).
       <button id="btnOpenSetup" class="link" type="button">افتح الإعدادات</button>
     </p>
     <p id="installHint" class="hint" hidden>
@@ -67,7 +67,19 @@
 
   <div id="alertBox" class="alert" hidden></div>
 
-  <section id="results"></section>
+  <section id="feed" class="feed"></section>
+
+  <section id="followup" class="card followup" hidden>
+    <label for="msg">كمّل معاهم</label>
+    <textarea id="msg" rows="2" placeholder="اكتب حاجة للفريق — رأيك، تصحيح، أو سؤال… وهيشوفوها كرسالة منك."></textarea>
+    <div class="row">
+      <button id="btnSend" class="btn primary">ابعتها للفريق</button>
+    </div>
+    <div class="row">
+      <button id="btnDebate" class="btn ghost">خليهم يتناقشوا</button>
+      <button id="btnSummarize" class="btn ghost">لخّص الخطة</button>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -116,7 +128,7 @@
       <ol>
         <li>المفاتيح بتتخزن على جهازك في المتصفح بس (localStorage). مفيش سيرفر ومفيش حد بيشوفها.</li>
         <li>ChatGPT مش موجود: OpenAI محتاج رصيد مدفوع وكارت، فالفريق بيستخدم البدائل المجانية دي.</li>
-        <li>لو ظهرت رسالة «الحصة خلصت»، استنى شوية أو ضيف مفتاح تاني من مزوّد تاني.</li>
+        <li>لو ظهرت رسالة «الحصة خلصت»، استنى شوية أو ضيف مفتاح من مزوّد تاني.</li>
       </ol>
     </details>
 
