@@ -1,3 +1,4 @@
+[hidden]{display:none !important}
 :root{
   --bg:#0a1622;
   --bg2:#0e2033;
@@ -230,3 +231,9 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:rgba(25
 .imgwrap img{display:block;width:100%;height:auto;opacity:0;transition:opacity .4s ease}
 .imgwrap img.shown{opacity:1}
 .imgskeleton{padding:26px 12px;color:var(--muted);font-size:.85rem;text-align:center}
+.chip.writer{border-color:rgba(167,139,250,.45);color:#ddd6fe}
+.chip.trans{border-color:rgba(56,189,248,.45);color:#bae6fd}
+.chip.video{border-color:rgba(251,146,60,.45);color:#fed7aa}
+.chip.design{border-color:rgba(232,121,249,.45);color:#f5d0fe}
+.chip.img{border-color:rgba(34,211,238,.45);color:#a5f3fc}
+.chip.instinct{border-color:rgba(250,204,21,.45);color:#fef08a}
