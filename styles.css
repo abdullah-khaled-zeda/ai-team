@@ -203,3 +203,30 @@ footer{padding:22px 16px 10px;text-align:center;color:#5f7386;font-size:.75rem;m
   body{font-size:17.5px}
   .brand-text h1{font-size:1.5rem}
 }
+
+/* ---------- مزوّدين + شارات ---------- */
+.prov{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px;background:rgba(255,255,255,.03)}
+.prov-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.prov-name{font-weight:800;font-size:.95rem}
+.badge{font-size:.72rem;padding:4px 10px;border-radius:999px;border:1px solid rgba(248,113,113,.45);color:#fca5a5;background:rgba(248,113,113,.08)}
+.badge.on{border-color:rgba(52,211,153,.5);color:#a7f3d0;background:rgba(52,211,153,.1)}
+.prov .hint{margin-top:8px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:6px}
+
+/* ---------- كروت المساعدين ---------- */
+.agent.writer{--c:#a78bfa}
+.agent.trans{--c:#38bdf8}
+.agent.video{--c:#fb923c}
+.agent.design{--c:#e879f9}
+.agent.img{--c:#22d3ee}
+.agent.instinct{--c:#facc15;background:linear-gradient(180deg,#2a2410 0%,#151d24 100%);border-color:rgba(250,204,21,.4)}
+.agent-titles{min-width:0;flex:1 1 auto}
+.tag{font-size:.68rem;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--muted);border:1px solid var(--line);white-space:nowrap;align-self:flex-start}
+.tag.on{background:rgba(45,212,191,.12);border-color:rgba(45,212,191,.4);color:#a7f3d0}
+.agent-foot .btn{flex:1 1 auto;min-height:48px;font-size:.92rem}
+
+/* ---------- الصور ---------- */
+.imgwrap{margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0b1a29;min-height:120px;display:flex;align-items:center;justify-content:center}
+.imgwrap img{display:block;width:100%;height:auto;opacity:0;transition:opacity .4s ease}
+.imgwrap img.shown{opacity:1}
+.imgskeleton{padding:26px 12px;color:var(--muted);font-size:.85rem;text-align:center}
