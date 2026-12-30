@@ -936,7 +936,7 @@
 
   async function loadSites() {
     try {
-      var r = await fetch('./sites.json');
+      var r = await fetch('./sites.json?v=12');
       if (!r.ok) throw new Error('bad');
       SITES = await r.json();
       try { localStorage.setItem('team.sites', JSON.stringify(SITES)); } catch (e) {}
