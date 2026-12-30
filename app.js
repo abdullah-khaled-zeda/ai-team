@@ -110,7 +110,7 @@
   /* ---------------- تخزين ومفاتيح ---------------- */
   function getKey(p) { try { return (localStorage.getItem(LS.key(p)) || '').trim(); } catch (e) { return ''; } }
   function setKey(p, v) { try { v ? localStorage.setItem(LS.key(p), v) : localStorage.removeItem(LS.key(p)); } catch (e) {} }
-  function plabel(p) { return PROVIDERS[p] ? plabel(p) : (REG_BY[p] ? REG_BY[p].name : p); }
+  function plabel(p) { return PROVIDERS[p] ? PROVIDERS[p].label : (REG_BY[p] ? REG_BY[p].name : p); }
   function available(p) {
     if (p === 'pollinations') return true;
     var r = REG_BY[p];
@@ -1081,6 +1081,8 @@
   /* ---------------- الإقلاع ---------------- */
   updateBadges();
   elKeyHint.hidden = anyTextProvider();
+  var kb = $('keyBanner');
+  if (kb) { kb.hidden = anyTextProvider(); kb.querySelector('button').addEventListener('click', openSheet); }
   updateOnline();
   renderMembers();
   chat.messages = loadChat();
