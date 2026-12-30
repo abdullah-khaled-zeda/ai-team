@@ -494,6 +494,19 @@
     return copyFallback(text);
   }
 
+  // النسخ ممكن يعلّق في متصفحات كتير (clipboard API بيسيب الـ promise معلّق)،
+  // فبنجرّب الـ API وبعد 700ms بنروح للطريقة القديمة لو مفيش نتيجة.
+  function copySmart(text) {
+    return new Promise(function (res, rej) {
+      var done = false;
+      function ok() { if (!done) { done = true; res(); } }
+      function bad() { if (!done) { done = true; rej(new Error('copy')); } }
+      var t = setTimeout(function () { if (!done) copyFallback(text).then(ok, bad); }, 700);
+      copy(text).then(function () { clearTimeout(t); ok(); },
+                      function () { clearTimeout(t); copyFallback(text).then(ok, bad); });
+    });
+  }
+
   function saveState() {
     try { localStorage.setItem(LS.state, JSON.stringify(state)); } catch (e) {}
   }
@@ -591,7 +604,7 @@
     var cp = el.querySelector('.act-copy');
     cp.addEventListener('click', function () {
       var text = isInst ? instinctPayload() : (m.text || '');
-      copy(text).then(function () {
+      copySmart(text).then(function () {
         cp.textContent = 'اتنسخ ✓';
         showToast('اتنسخ ✓');
         setTimeout(function () { cp.textContent = isInst ? 'كمّل معايا' : 'نسخ'; }, 1600);
