@@ -263,3 +263,28 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:rgba(25
 .paid summary{cursor:pointer;font-weight:700;font-size:.9rem;color:#fca5a5}
 .paid ul{margin:12px 0 0;padding-inline-start:18px;font-size:.88rem;color:#c7d8e6}
 .paid li{margin-bottom:6px}
+
+/* ---------- تابات + دليل المواقع ---------- */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin-bottom:6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;font:inherit;font-size:.85rem;font-weight:700;
+  padding:10px 14px;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted);
+}
+.tab.on{background:linear-gradient(135deg,#14b8a6,#0ea5e9);border-color:transparent;color:#04202a}
+.dir{display:flex;flex-direction:column;gap:10px}
+.dir-head{color:var(--muted);font-size:.82rem;margin:2px 2px 4px}
+.site{
+  display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);
+  background:linear-gradient(180deg,var(--card) 0%,#0f2134 100%);
+  border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+}
+.site:active{transform:scale(.995)}
+.site-main{flex:1 1 auto;min-width:0}
+.site-name{font-weight:800;font-size:.95rem;display:flex;align-items:center;gap:8px}
+.site-note{font-size:.76rem;color:var(--muted);margin-top:2px}
+.site-go{flex:0 0 auto;color:var(--accent2);font-size:1rem}
+.site-tag{font-size:.65rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.site-tag.free{color:#a7f3d0;border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.08)}
+.site-tag.paid{color:#fca5a5;border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.07)}
