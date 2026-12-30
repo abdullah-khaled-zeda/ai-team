@@ -5,18 +5,18 @@
   var LS = {
     key: function (p) { return 'team.key.' + p; },
     model: function (p) { return 'team.model.' + p; },
-    last: 'team.last.run'
+    state: 'team.state.v2'
   };
 
   var PROVIDERS = {
-    gemini: { label: 'Gemini', needsKey: true, kind: 'text', keyHint: 'AIza…', url: 'https://aistudio.google.com/app/apikey', urlName: 'Google AI Studio' },
-    groq: { label: 'Groq', needsKey: true, kind: 'text', keyHint: 'gsk_…', url: 'https://console.groq.com/keys', urlName: 'console.groq.com/keys' },
-    openrouter: { label: 'OpenRouter', needsKey: true, kind: 'text', keyHint: 'sk-or-…', url: 'https://openrouter.ai/keys', urlName: 'openrouter.ai/keys' },
-    pollinations: { label: 'Pollinations', needsKey: false, kind: 'image' }
+    gemini: { label: 'Gemini', needsKey: true },
+    groq: { label: 'Groq', needsKey: true },
+    openrouter: { label: 'OpenRouter', needsKey: true },
+    pollinations: { label: 'Pollinations', needsKey: false }
   };
 
   /* ---------------- الفريق ---------------- */
-  var COMMON = 'قواعد الكتابة: اكتب بالعربي المصري الواضح (مش فصحى تقيلة). من ٩٠ لـ ٢٠٠ كلمة. نقاط قصيرة، كل نقطة في سطر لوحدها. مفيش مقدمات ولا خاتمة ولا اعتذار. ابنِ على كلام اللي قبلك في نفس الطلب: كمّل عليه أو صحّح الغلط، ومتكررش نفس الكلام.';
+  var COMMON = 'قواعد الكتابة: اكتب بالعربي المصري الواضح (مش فصحى تقيلة). من ٩٠ لـ ١٨٠ كلمة. نقاط قصيرة، كل نقطة في سطر لوحدها. مفيش مقدمات ولا خاتمة ولا اعتذار. ابنِ على كلام اللي قبلك: كمّل عليه أو صحّح الغلط، ومتكررش نفس الكلام.';
 
   var AGENTS = [
     { id: 'pm', cls: 'pm', emoji: '🧭', name: 'مدير المشروع', role: 'الهدف · القيود · المخاطر · تقسيم الشغل', order: ['gemini', 'groq', 'openrouter'],
@@ -54,12 +54,13 @@
     { id: 'img', cls: 'img', emoji: '🖼️', name: 'مولّد الصور', role: 'صورة من وصف · مجاني · من غير مفتاح', order: ['pollinations'], imageOnly: true }
   ];
 
-  var SUMMARY_AGENT = { id: 'sum', cls: 'summary', emoji: '✅', name: 'مدير المشروع — الخطة النهائية', role: 'خطة واحدة · خطوات مرقّمة · مين مسؤول عن ايه', order: ['gemini', 'groq', 'openrouter'] };
-  var SUMMARY_SYSTEM = 'انت مدير المشروع اللي بيقفل الشغل. هتقرا كلام الفريق كله وتطلع خطة واحدة نهائية. اكتب بالعربي المصري الواضح، من ١٥٠ لـ ٢٥٠ كلمة، بالشكل ده بالظبط: سطر «الهدف:» وبعده الهدف. بعدها «الخطوات:» وتحتها خطوات مرقّمة بالترتيب وكل خطوة مكتوب جنبها المسؤول بين قوسين: (مدير المشروع) أو (مهندس الكود) أو (المحاسب) أو (المسوّق) أو (الكاتب) أو (المترجم) أو (الفيديو) أو (المصمم) أو (انت). بعدها «ابدأ النهاردة:» و٣ خطوات بس. مفيش أي كلام تاني غير ده.';
+  var SUMMARY_AGENT = { id: 'sum', cls: 'summary', emoji: '✅', name: 'مدير المشروع — الخطة النهائية', role: 'خطة واحدة · مين عمل ايه · اللي محتاج قرار منك' };
 
-  var INSTINCT = { id: 'instinct', cls: 'instinct', emoji: '⚡', name: 'Instinct — عبدالله', role: 'مش بيرد كلام بس — بينفّذ فعلًا: يبني، ينشر، يختبر، ويشتغل على ملفاتك وحساباتك' };
+  var SUMMARY_SYSTEM = 'انت مدير المشروع اللي بيقفل الشغل. هتقرا كل الكلام (الأفكار + النقاش + رسايل المستخدم) وتطلع ملخص واحد بالشكل ده بالظبط وبالترتيب: «الهدف:» سطر واحد. «الخطوات:» خطوات مرقّمة بالترتيب، وكل خطوة مكتوب جنبها المسؤول بين قوسين. «مين عمل ايه:» سطر قصير لكل مساعد شارك فعلاً. «محتاج قرار منك:» من ٢ لـ ٤ قرارات، كل واحد مكتوب كسؤال مباشر للمستخدم. عربي مصري واضح، من ١٥٠ لـ ٢٥٠ كلمة، مفيش أي كلام تاني غير الأقسام دي.';
 
-  /* ---------------- تخزين ---------------- */
+  var INSTINCT = { id: 'instinct', emoji: '⚡', name: 'Instinct — عبدالله', role: 'مش بيرد كلام بس — بينفّذ فعلًا: يبني، ينشر، يختبر، ويشتغل على ملفاتك وحساباتك' };
+
+  /* ---------------- تخزين ومفاتيح ---------------- */
   function getKey(p) { try { return (localStorage.getItem(LS.key(p)) || '').trim(); } catch (e) { return ''; } }
   function setKey(p, v) { try { v ? localStorage.setItem(LS.key(p), v) : localStorage.removeItem(LS.key(p)); } catch (e) {} }
   function available(p) { return PROVIDERS[p].needsKey ? !!getKey(p) : true; }
@@ -73,7 +74,7 @@
   function arabicError(e) {
     var who = e && e.provider && PROVIDERS[e.provider] ? ' (' + PROVIDERS[e.provider].label + ')' : '';
     if (!e) return 'حصل خطأ غير متوقع. جرّب تاني.';
-    if (e.code === 'no_key') return 'محتاج تضيف مفتاح واحد على الأقل من الإعدادات (Gemini أو Groq أو OpenRouter). مساعد الصور شغال من غير مفتاح.';
+    if (e.code === 'no_key') return 'محتاج تضيف مفتاح واحد على الأقل من الإعدادات (Gemini أو Groq أو OpenRouter).';
     if (e.code === 'offline') return 'مفيش نت. الفريق محتاج نت عشان يرد — جرّب لما النت يرجع.';
     if (e.code === 'timeout') return 'الرد اتأخر أكتر من اللازم' + who + '. جرّب تاني.';
     if (e.code === 'blocked') return 'الطلب اترفض من فلتر الأمان' + who + '. جرّب تصيغ الطلب بشكل أوضح.';
@@ -83,7 +84,7 @@
     if (e.status === 403) return 'المفتاح مش مسموح له يستخدم الموديل ده' + who + '. جرّب مفتاح تاني.';
     if (e.status === 404) return 'الموديل مش متاح للمفتاح ده' + who + '. جرّب تاني بعد شوية.';
     if (e.status === 429) return 'خلصت الحصة المجانية دلوقت' + who + '. استنى شوية أو استخدم مزوّد تاني.';
-    if (e.status >= 500) return 'سيرفر المزوّد مش مستقر دلوقت' + who + '. جرّب تاني بعد دقيقة.';
+    if (e.status >= 500) return 'سيرفر المزوّد مش مستقر دلوقتي' + who + '. جرّب تاني بعد دقيقة.';
     return 'حصل خطأ في الاتصال' + who + '. جرّب تاني.';
   }
 
@@ -113,7 +114,7 @@
 
   function geminiOnce(model, key, sys, user, maxTokens, withThinking) {
     var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
-    var gen = { temperature: 0.8, topP: 0.95, maxOutputTokens: maxTokens || 1400 };
+    var gen = { temperature: 0.85, topP: 0.95, maxOutputTokens: maxTokens || 1200 };
     if (withThinking && /flash|lite/.test(model)) gen.thinkingConfig = { thinkingBudget: 0 };
     var payload = {
       systemInstruction: { parts: [{ text: sys }] },
@@ -158,10 +159,10 @@
             var names = (j.models || []).filter(function (m) {
               return (m.supportedGenerationMethods || []).indexOf('generateContent') >= 0;
             }).map(function (m) { return m.name.replace(/^models\//, ''); })
-              .filter(function (n) { return !/image|tts|audio|embedding|aqa|robotics|computer-use/.test(n); });
+              .filter(function (n) { return !/image|tts|audio|embedding|aqa|robotics|computer-use|nano-banana/.test(n); });
             names.sort(function (a, b) {
-              var sa = /flash.*lite|lite.*flash/.test(a) ? 0 : /flash/.test(a) ? 1 : 2;
-              var sb = /flash.*lite|lite.*flash/.test(b) ? 0 : /flash/.test(b) ? 1 : 2;
+              var sa = /lite/.test(a) ? 0 : /flash/.test(a) ? 1 : 2;
+              var sb = /lite/.test(b) ? 0 : /flash/.test(b) ? 1 : 2;
               return sa - sb;
             });
             names.forEach(function (n) { if (tried.indexOf(n) < 0) tried.push(n); });
@@ -173,9 +174,7 @@
       return geminiOnce(model, key, sys, user, maxTokens, true).catch(function (err) {
         var modelIssue = err.status === 404 || (err.status === 400 && /model|no longer available|not found|supported/i.test(err.message || ''));
         if (modelIssue) return step();
-        if (err.status === 400 && /thinking/i.test(err.message || '')) {
-          return geminiOnce(model, key, sys, user, maxTokens, false);
-        }
+        if (err.status === 400 && /thinking/i.test(err.message || '')) return geminiOnce(model, key, sys, user, maxTokens, false);
         throw err;
       }).then(function (text) {
         try { localStorage.setItem(LS.model('gemini'), model); } catch (e) {}
@@ -205,8 +204,8 @@
     var body = {
       model: model,
       messages: [{ role: 'system', content: sys }, { role: 'user', content: user }],
-      temperature: 0.8,
-      max_tokens: maxTokens || 1400
+      temperature: 0.85,
+      max_tokens: maxTokens || 1200
     };
     return withTimeout(fetch(cfg.url, { method: 'POST', headers: headers, body: JSON.stringify(body) })
       .then(function (r) { return readJson(r, provider); })
@@ -266,51 +265,56 @@
     return Promise.reject(new ApiError(0, 'no_key', '', provider));
   }
 
-  /* جرّب المزوّدين بالترتيب لحد ما واحد ينجح */
   function callWithProviders(order, sys, user, maxTokens) {
     var usable = order.filter(available);
     if (!usable.length) return Promise.reject(new ApiError(0, 'no_key'));
-    var lastErr = null;
-    var i = 0;
-    function step() {
-      if (i >= usable.length) return Promise.reject(lastErr || new ApiError(0, 'api'));
-      var p = usable[i++];
-      return callText(p, sys, user, maxTokens).then(function (text) {
-        return { text: text, provider: p };
-      }, function (err) {
-        lastErr = err;
-        return step();
-      });
+    function pass() {
+      var lastErr = null, i = 0;
+      function step() {
+        if (i >= usable.length) return Promise.reject(lastErr || new ApiError(0, 'api'));
+        var p = usable[i++];
+        return callText(p, sys, user, maxTokens).then(function (text) {
+          return { text: text, provider: p };
+        }, function (err) { lastErr = err; return step(); });
+      }
+      return step();
     }
-    return step();
+    return pass().catch(function (err) {
+      if (err && (err.status === 429 || err.status >= 500 || err.code === 'timeout')) {
+        return new Promise(function (r) { setTimeout(r, 10000); }).then(pass);
+      }
+      throw err;
+    });
   }
 
-  /* ---------------- الصور: Pollinations ---------------- */
+  /* ---------------- الصور ---------------- */
   function imageUrl(prompt, w, h, seed) {
     return 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt) +
       '?width=' + w + '&height=' + h + '&seed=' + seed + '&nologo=true';
   }
 
-  function englishPrompt(arabicRequest, prior, fallbackText) {
+  function englishPrompt(request, extra) {
     var sys = 'انت بتحوّل طلبات عربية لوصف صورة إنجليزي قصير للمولّد. رد بوصف إنجليزي واحد بس، من ١٥ لـ ٣٥ كلمة، بدون أي شرح أو ترقيم أو علامات اقتباس.';
-    var user = 'الطلب:\n' + arabicRequest + '\n\n' +
-      (fallbackText ? 'وصف المصمم:\n' + String(fallbackText).slice(0, 600) + '\n\n' : '') +
+    var user = 'الطلب:\n' + request + '\n\n' + (extra ? 'كلام الفريق:\n' + String(extra).slice(0, 600) + '\n\n' : '') +
       'اكتب الوصف الإنجليزي للصورة اللي توضّح الفكرة.';
     return callWithProviders(['gemini', 'groq', 'openrouter'], sys, user, 200)
       .then(function (r) { return String(r.text).replace(/^["'\s]+|["'\s]+$/g, '').split('\n')[0].slice(0, 300); })
       .catch(function () { return null; });
   }
 
-  /* ---------------- عناصر الصفحة ---------------- */
+  /* ---------------- عناصر ---------------- */
   var $ = function (id) { return document.getElementById(id); };
   var elReq = $('req'), elRun = $('btnRun'), elClear = $('btnClear');
-  var elResults = $('results'), elProgress = $('progress'), elProgressText = $('progressText');
+  var elFeed = $('feed'), elProgress = $('progress'), elProgressText = $('progressText');
   var elKeyHint = $('keyHint'), elAlert = $('alertBox');
   var elSheet = $('sheet'), elModelInfo = $('modelInfo');
   var elInstallHint = $('installHint'), elInstallBtn = $('btnInstall');
   var elOffline = $('offlineBar');
+  var elFollow = $('followup'), elMsg = $('msg');
+  var elDebate = $('btnDebate'), elSum = $('btnSummarize'), elSend = $('btnSend');
   var busy = false;
-  var lastOutputs = [];
+
+  var state = { request: '', blocks: [], rounds: 0 };
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -341,20 +345,37 @@
     });
   }
 
-  function makeCard(agent) {
-    var card = document.createElement('section');
+  function saveState() {
+    try { localStorage.setItem(LS.state, JSON.stringify(state)); } catch (e) {}
+  }
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(LS.state);
+      var s = raw ? JSON.parse(raw) : null;
+      if (s && s.blocks) return s;
+    } catch (e) {}
+    return null;
+  }
+
+  /* ---------------- رسم ---------------- */
+  function agentMeta(id) {
+    if (id === 'sum') return SUMMARY_AGENT;
+    return AGENTS.filter(function (a) { return a.id === id; })[0] || null;
+  }
+
+  function cardShell(agent) {
+    var card = document.createElement('article');
     card.className = 'agent ' + agent.cls;
     card.dataset.agent = agent.id;
     card.innerHTML =
       '<div class="agent-head">' +
         '<div class="avatar" aria-hidden="true">' + agent.emoji + '</div>' +
         '<div class="agent-titles"><div class="agent-name">' + esc(agent.name) + '</div>' +
-        '<div class="agent-role">' + esc(agent.role) + '</div></div>' +
+        '<div class="agent-role">' + esc(agent.role || '') + '</div></div>' +
         '<span class="tag" hidden></span>' +
       '</div>' +
       '<div class="agent-body loading">بيشتغل<span class="dots"></span></div>' +
       '<div class="agent-foot" hidden></div>';
-    elResults.appendChild(card);
     return card;
   }
 
@@ -375,9 +396,7 @@
     foot.hidden = false;
     foot.innerHTML = '';
     var btn = document.createElement('button');
-    btn.className = 'mini';
-    btn.type = 'button';
-    btn.textContent = 'نسخ';
+    btn.className = 'mini'; btn.type = 'button'; btn.textContent = 'نسخ';
     btn.addEventListener('click', function () {
       copy(text).then(function () { btn.textContent = 'اتنسخ ✓'; setTimeout(function () { btn.textContent = 'نسخ'; }, 1600); },
                        function () { btn.textContent = 'مقدرتش أنسخ'; });
@@ -385,18 +404,11 @@
     foot.appendChild(btn);
   }
 
-  function disableCard(card, note) {
+  function noteCard(card, note, tagLabel) {
     var body = card.querySelector('.agent-body');
     body.classList.remove('loading');
     body.textContent = note;
-    setTag(card, 'مش مفعّل', false);
-  }
-
-  function failCard(card, note) {
-    var body = card.querySelector('.agent-body');
-    body.classList.remove('loading');
-    body.textContent = note;
-    setTag(card, 'خطأ', false);
+    if (tagLabel) setTag(card, tagLabel, false);
   }
 
   function addImage(card, url, prompt) {
@@ -411,8 +423,7 @@
     img.addEventListener('load', function () { skeleton.remove(); img.classList.add('shown'); });
     img.addEventListener('error', function () { skeleton.textContent = 'الصورة مظبطتش تتحمل. اضغط «جرّب تاني» تحت.'; });
     img.src = url;
-    wrap.appendChild(skeleton);
-    wrap.appendChild(img);
+    wrap.appendChild(skeleton); wrap.appendChild(img);
     card.insertBefore(wrap, card.querySelector('.agent-foot'));
     var foot = card.querySelector('.agent-foot');
     foot.hidden = false;
@@ -429,35 +440,87 @@
     foot.appendChild(open); foot.appendChild(retry); foot.appendChild(cp);
   }
 
+  function roundHead(n) {
+    var h = document.createElement('div');
+    h.className = 'round-head';
+    var label = n === 1 ? 'الجولة ١ — كل واحد بيقول فكرته' : 'الجولة ' + n + ' — نقاش: كل واحد بيرد على زمايله';
+    h.innerHTML = '<span>' + esc(label) + '</span>';
+    return h;
+  }
+
+  function userBlock(b) {
+    var el = document.createElement('article');
+    el.className = 'agent user-msg';
+    el.innerHTML =
+      '<div class="agent-head">' +
+        '<div class="avatar" aria-hidden="true">🙋‍♂️</div>' +
+        '<div class="agent-titles"><div class="agent-name">أنت</div>' +
+        '<div class="agent-role">رسالة من المستخدم للفريق</div></div>' +
+        '<span class="tag on">أنت</span>' +
+      '</div>' +
+      '<div class="agent-body"></div>';
+    el.querySelector('.agent-body').textContent = b.text;
+    return el;
+  }
+
+  function renderFeed() {
+    elFeed.innerHTML = '';
+    var lastRound = 0;
+    state.blocks.forEach(function (b) {
+      if (b.kind === 'user') { elFeed.appendChild(userBlock(b)); return; }
+      if (b.kind === 'summary') {
+        var sumCard = cardShell(SUMMARY_AGENT);
+        if (b.pending) { /* loading shell */ }
+        else if (b.error) noteCard(sumCard, b.note || 'حصل خطأ', 'خطأ');
+        else fillCard(sumCard, b.text, b.provider);
+        elFeed.appendChild(sumCard);
+        return;
+      }
+      if (b.round !== lastRound) { lastRound = b.round; elFeed.appendChild(roundHead(b.round)); }
+      var meta = agentMeta(b.agentId);
+      if (!meta) return;
+      var card = cardShell(meta);
+      if (b.pending) { /* keep loading */ }
+      else if (b.disabled) noteCard(card, b.note || 'مش مفعّل', 'مش مفعّل');
+      else if (b.error) noteCard(card, b.note || 'حصل خطأ', 'خطأ');
+      else fillCard(card, b.text || '', b.provider);
+      if (b.imgUrl && !b.pending) addImage(card, b.imgUrl, b.imgPrompt || '');
+      elFeed.appendChild(card);
+    });
+    renderInstinctCard();
+    elFollow.hidden = !state.blocks.length;
+  }
+
+  function scrollToLast() {
+    var last = elFeed.lastElementChild;
+    if (last) last.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
   /* ---------------- كارت Instinct ---------------- */
   function digest(text, maxLines) {
     var lines = String(text || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean).slice(0, maxLines || 3);
     var out = lines.join('\n');
-    return out.length > 260 ? out.slice(0, 260) + '…' : out;
+    return out.length > 240 ? out.slice(0, 240) + '…' : out;
   }
 
   function instinctPayload() {
-    var request = (elReq.value || '').trim();
     var parts = [];
-    if (request) parts.push('طلبى:\n"""\n' + request + '\n"""');
-    var texts = lastOutputs.filter(function (o) { return o.id !== 'sum' && o.text; });
-    var summary = lastOutputs.filter(function (o) { return o.id === 'sum' && o.text; })[0];
-    if (texts.length) {
-      parts.push('دى ردود الفريق:\n' + texts.map(function (o) { return '— ' + o.name + ':\n' + digest(o.text); }).join('\n\n'));
-    }
-    if (summary) parts.push('الخطة النهائية:\n' + digest(summary.text, 6));
-    var imgs = lastOutputs.filter(function (o) { return o.imgUrl; });
-    if (imgs.length) parts.push('فيه صور متولّدة على الصفحة: ' + imgs.length);
+    if (state.request) parts.push('طلبى:\n"""\n' + state.request + '\n"""');
+    var um = state.blocks.filter(function (b) { return b.kind === 'user'; });
+    if (um.length) parts.push('كلامى للفريق:\n' + um.map(function (b) { return '— ' + b.text; }).join('\n'));
+    var agents = state.blocks.filter(function (b) { return b.kind === 'agent' && b.text; });
+    if (agents.length) parts.push('دى ردود الفريق:\n' + agents.map(function (b) { return '— ' + b.name + ':\n' + digest(b.text); }).join('\n\n'));
+    var sum = state.blocks.filter(function (b) { return b.kind === 'summary' && b.text; })[0];
+    if (sum) parts.push('الخطة النهائية:\n' + digest(sum.text, 8));
+    var imgs = state.blocks.filter(function (b) { return b.imgUrl; });
+    if (imgs.length) parts.push('فيه ' + imgs.length + ' صورة متولّدة على الصفحة.');
     parts.push('كمّل من عندهم ونفّذ الطلب فعلًا، وارجعلي بالنتيجة.');
     return parts.join('\n\n');
   }
 
   function renderInstinctCard() {
-    var old = elResults.querySelector('.agent.instinct');
-    if (old) old.remove();
-    var card = document.createElement('section');
+    var card = document.createElement('article');
     card.className = 'agent instinct';
-    card.dataset.agent = 'instinct';
     card.innerHTML =
       '<div class="agent-head">' +
         '<div class="avatar" aria-hidden="true">' + INSTINCT.emoji + '</div>' +
@@ -465,170 +528,229 @@
         '<div class="agent-role">' + esc(INSTINCT.role) + '</div></div>' +
         '<span class="tag on">معاك</span>' +
       '</div>' +
-      '<div class="agent-body">الفريق ده بيخطط ويرد. أنا اللي بنفّذ: أبني، أنشر، أختبر، وأشتغل على ملفاتك وحساباتك — من شات Instinct.</div>' +
-      '<div class="agent-foot"><button class="btn primary small-copy" type="button">انسخ الطلب وابعته ليّ</button></div>' +
+      '<div class="agent-body">الفريق ده بيخطط ويناقش ويرد. أنا اللي بنفّذ: أبني، أنشر، أختبر، وأشتغل على ملفاتك وحساباتك — من شات Instinct.</div>' +
+      '<div class="agent-foot"><button class="btn primary" type="button">انسخ الطلب وابعته ليّ</button></div>' +
       '<p class="hint">الصق الطلب في شات Instinct وأنا أعمله وأرجعلك بالنتيجة.</p>';
-    var btn = card.querySelector('.small-copy');
+    var btn = card.querySelector('button');
     btn.addEventListener('click', function () {
-      var payload = instinctPayload();
-      if (!payload) { showAlert('اكتب طلبك الأول.'); return; }
-      copy(payload).then(function () {
+      copy(instinctPayload()).then(function () {
         btn.textContent = 'اتنسخ ✓ الصقه في شات Instinct';
-        setTimeout(function () { btn.textContent = 'انسخ الطلب وابعته ليّ'; }, 2400);
+        setTimeout(function () { btn.textContent = 'انسخ الطلب وابعته ليّ'; }, 2600);
       }, function () { showAlert('المتصفح منع النسخ. اضغط مطوّل على النص وانسخه يدوي.'); });
     });
-    elResults.appendChild(card);
+    elFeed.appendChild(card);
   }
 
-  /* ---------------- حفظ واسترجاع ---------------- */
-  function saveLast(data) { try { localStorage.setItem(LS.last, JSON.stringify(data)); } catch (e) {} }
-  function loadLast() {
-    try { var raw = localStorage.getItem(LS.last); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  /* ---------------- بناء البرومبتات ---------------- */
+  function fmtBlocks(list, cap) {
+    return list.map(function (b) { return '— ' + b.name + ':\n' + String(b.text || '').slice(0, cap || 700); }).join('\n\n');
+  }
+  function userMsgs() {
+    return state.blocks.filter(function (b) { return b.kind === 'user'; }).map(function (b) { return '— ' + b.text; }).join('\n');
+  }
+  function agentBlocks(round, onlyDone) {
+    return state.blocks.filter(function (b) {
+      return b.kind === 'agent' && b.round === round && (!onlyDone || (b.text && !b.pending));
+    });
   }
 
-  function restoreLast() {
-    var last = loadLast();
-    elResults.innerHTML = '';
-    if (last && last.outputs && last.outputs.length) {
-      elReq.value = last.request || '';
-      lastOutputs = last.outputs;
-      last.outputs.forEach(function (o) {
-        var agent = o.id === 'sum' ? SUMMARY_AGENT : AGENTS.filter(function (a) { return a.id === o.id; })[0];
-        if (!agent) return;
-        var card = makeCard(agent);
-        if (o.disabled) { disableCard(card, o.note || 'مش مفعّل'); return; }
-        if (o.error) { failCard(card, o.note || 'حصل خطأ'); return; }
-        if (o.text) fillCard(card, o.text, o.provider);
-        if (o.imgUrl) addImage(card, o.imgUrl, o.imgPrompt || '');
-      });
-      elClear.hidden = false;
-      elRun.textContent = 'شغّل تاني';
-    } else {
-      lastOutputs = [];
-    }
-    renderInstinctCard();
+  function ideasPrompt(agent) {
+    var um = userMsgs();
+    var prior = agentBlocks(1, true);
+    return 'طلب المستخدم:\n"""\n' + state.request + '\n"""\n\n' +
+      (um ? 'رسايل المستخدم للفريق:\n' + um + '\n\n' : '') +
+      (prior.length ? 'اللي زمايلك قالوه قبلك في نفس الجولة:\n' + fmtBlocks(prior, 700) + '\n\n' : '') +
+      'دورك انت (' + agent.name + '): ' + agent.task + '\n\n' + COMMON;
+  }
+
+  function debatePrompt(agent) {
+    var um = userMsgs();
+    var ideas = agentBlocks(1, true);
+    var debate = state.blocks.filter(function (b) {
+      return b.kind === 'agent' && b.round > 1 && b.round < state.rounds && b.text;
+    });
+    return 'طلب المستخدم:\n"""\n' + state.request + '\n"""\n\n' +
+      (um ? 'رسايل المستخدم للفريق:\n' + um + '\n\n' : '') +
+      'الجولة الأولى (الأفكار):\n' + fmtBlocks(ideas, 550) + '\n\n' +
+      (debate.length ? 'النقاش لحد دلوقتي:\n' + fmtBlocks(debate, 450) + '\n\n' : '') +
+      'دورك انت (' + agent.name + '): ده نقاش مع الفريق مش كلام لوحدك. اقرا كلام زمايلك وردّ في ٨٠–١٤٠ كلمة. ابدأ ردك بـ «ردًا على [اسم الزميل]:» وحدد بوضوح: موافق على ايه، معترض على ايه، وتضيف ايه جديد. متكررش فكرتك القديمة بنفس الكلام.\n\n' + COMMON;
+  }
+
+  function summaryPrompt() {
+    var ideas = agentBlocks(1, true);
+    var debate = state.blocks.filter(function (b) { return b.kind === 'agent' && b.round > 1 && b.text; });
+    var um = userMsgs();
+    return 'طلب المستخدم:\n"""\n' + state.request + '\n"""\n\n' +
+      (um ? 'رسايل المستخدم للفريق:\n' + um + '\n\n' : '') +
+      'الأفكار:\n' + fmtBlocks(ideas, 600) + '\n\n' +
+      (debate.length ? 'النقاش:\n' + fmtBlocks(debate, 500) + '\n\n' : '') +
+      'دورك: اطلع الملخص النهائي بالشكل المطلوب (الهدف / الخطوات / مين عمل ايه / محتاج قرار منك).';
   }
 
   /* ---------------- التشغيل ---------------- */
-  async function runTeam() {
+  function setBusy(on, label) {
+    busy = on;
+    elRun.disabled = on;
+    elDebate.disabled = on;
+    elSum.disabled = on;
+    elSend.disabled = on;
+    if (on) { elRun.textContent = label || 'الفريق شغال…'; }
+  }
+
+  async function runAgentBlock(agent, round, prompt, maxTokens) {
+    var block = { kind: 'agent', agentId: agent.id, name: agent.name, role: agent.role, round: round, text: '', pending: true };
+    state.blocks.push(block);
+    renderFeed(); scrollToLast();
+
+    var provider = firstProvider(agent.order);
+    if (!provider) {
+      var need = agent.order.filter(function (p) { return PROVIDERS[p].needsKey; }).map(function (p) { return PROVIDERS[p].label; }).join(' / ');
+      block.pending = false; block.disabled = true;
+      block.note = 'مش مفعّل — ضيف مفتاح ' + need + ' من الإعدادات وهيشتغل.';
+      saveState(); renderFeed();
+      return null;
+    }
+    try {
+      var res = await callWithProviders(agent.order, agent.system, prompt, maxTokens);
+      block.pending = false; block.text = res.text; block.provider = res.provider;
+      saveState(); renderFeed(); scrollToLast();
+      return block;
+    } catch (err) {
+      block.pending = false; block.error = true; block.note = arabicError(err);
+      saveState(); renderFeed(); scrollToLast();
+      return null;
+    }
+  }
+
+  async function runImageAgent() {
+    var agent = AGENTS.filter(function (a) { return a.imageOnly; })[0];
+    var block = { kind: 'agent', agentId: agent.id, name: agent.name, role: agent.role, round: 1, text: '', pending: true };
+    state.blocks.push(block);
+    renderFeed(); scrollToLast();
+    var extra = agentBlocks(1, true).map(function (b) { return b.text; }).join(' ').slice(0, 700);
+    var prompt = await englishPrompt(state.request, extra);
+    if (!prompt) prompt = state.request;
+    var url = imageUrl(prompt, 768, 768, Math.floor(Math.random() * 99999));
+    block.pending = false;
+    block.text = 'الوصف اللي اتبنت عليه الصورة:\n' + prompt;
+    block.provider = 'pollinations';
+    block.imgUrl = url; block.imgPrompt = prompt;
+    saveState(); renderFeed(); scrollToLast();
+  }
+
+  async function runRound(kind) {
+    if (busy) return;
+    if (!anyTextProvider()) {
+      elKeyHint.hidden = false; openSheet();
+      showAlert('محتاج تضيف مفتاح واحد على الأقل (Gemini مجاني، أو Groq، أو OpenRouter).');
+      return;
+    }
+    showAlert('');
+    state.blocks = state.blocks.filter(function (b) { return b.kind !== 'summary'; });
+    setBusy(true, kind === 'ideas' ? 'الفريق شغال…' : 'بيناقشوا…');
+
+    if (kind === 'ideas') {
+      state.rounds = 1;
+      var texts = AGENTS.filter(function (a) { return !a.imageOnly; });
+      for (var i = 0; i < texts.length; i++) {
+        setProgress('الجولة ١ · ' + (i + 1) + ' من ' + texts.length + ' — ' + texts[i].name);
+        await runAgentBlock(texts[i], 1, ideasPrompt(texts[i]), 900);
+        if (texts[i].image) {
+          var blk = state.blocks[state.blocks.length - 1];
+          if (blk && blk.text) {
+            var m = /برومبت الصورة\s*:?\s*\n?([\s\S]{5,300})/.exec(blk.text);
+            var ip = m ? m[1].trim().split('\n')[0].replace(/^["'\s]+|["'\s]+$/g, '') : await englishPrompt(state.request, blk.text);
+            if (ip) {
+              blk.imgUrl = imageUrl(ip, 768, 768, Math.floor(Math.random() * 99999));
+              blk.imgPrompt = ip;
+              saveState(); renderFeed(); scrollToLast();
+            }
+          }
+        }
+      }
+      setProgress('مولّد الصور بيشتغل…');
+      await runImageAgent();
+    } else {
+      state.rounds += 1;
+      var debaters = AGENTS.filter(function (a) { return !a.imageOnly; });
+      for (var j = 0; j < debaters.length; j++) {
+        setProgress('الجولة ' + state.rounds + ' · ' + (j + 1) + ' من ' + debaters.length + ' — ' + debaters[j].name + ' بيرد على الفريق');
+        await runAgentBlock(debaters[j], state.rounds, debatePrompt(debaters[j]), 700);
+      }
+    }
+
+    await runSummary();
+    setProgress('');
+    setBusy(false);
+    elRun.textContent = 'طلب جديد';
+    elClear.hidden = false;
+    if (state.blocks.some(function (b) { return b.error; })) {
+      showAlert('بعض المساعدين وقعوا — كل كارت مكتوب فيه السبب، والباقي كمّل.');
+    }
+  }
+
+  async function runSummary() {
+    var existing = state.blocks.filter(function (b) { return b.kind === 'summary'; })[0];
+    var block = existing || { kind: 'summary', name: SUMMARY_AGENT.name };
+    block.pending = true; block.error = false; block.text = '';
+    if (!existing) state.blocks.push(block);
+    renderFeed(); scrollToLast();
+    var done = state.blocks.filter(function (b) { return b.kind === 'agent' && b.text; });
+    if (!done.length) {
+      block.pending = false; block.error = true; block.note = 'مفيش ردود ألخّصها — محتاج مفتاح شغال.';
+      saveState(); renderFeed();
+      return;
+    }
+    try {
+      var res = await callWithProviders(['gemini', 'groq', 'openrouter'], SUMMARY_SYSTEM, summaryPrompt(), 1300);
+      block.pending = false; block.text = res.text; block.provider = res.provider;
+    } catch (err) {
+      block.pending = false; block.error = true; block.note = arabicError(err);
+    }
+    saveState(); renderFeed(); scrollToLast();
+  }
+
+  async function startSession() {
     if (busy) return;
     var request = (elReq.value || '').trim();
-    showAlert('');
     if (request.length < 4) {
       showAlert('اكتب طلبك الأول — سطر واحد على الأقل عشان الفريق يشتغل عليه.');
       elReq.focus();
       return;
     }
     if (!anyTextProvider()) {
-      elKeyHint.hidden = false;
-      openSheet();
-      showAlert('محتاج تضيف مفتاح واحد على الأقل (Gemini مجاني، أو Groq، أو OpenRouter). مساعد الصور شغال من غير مفتاح.');
+      elKeyHint.hidden = false; openSheet();
+      showAlert('محتاج تضيف مفتاح واحد على الأقل (Gemini مجاني، أو Groq، أو OpenRouter).');
       return;
     }
-
-    busy = true;
-    elRun.disabled = true;
-    elRun.textContent = 'الفريق شغال…';
+    state = { request: request, blocks: [], rounds: 0 };
+    elFollow.hidden = false;
     elClear.hidden = true;
-    elResults.innerHTML = '';
-    lastOutputs = [];
-    var outputs = [];
-    var total = AGENTS.length;
+    saveState();
+    renderFeed();
+    await runRound('ideas');
+  }
 
-    function priorBlock() {
-      var t = outputs.filter(function (o) { return o.text; });
-      if (!t.length) return '';
-      return 'اللي زمايلك قالوه قبلك في نفس الطلب:\n' +
-        t.map(function (o) { return '— ' + o.name + ':\n' + String(o.text).slice(0, 1200); }).join('\n\n') + '\n\n';
-    }
+  async function debate() {
+    if (busy || !state.blocks.length) return;
+    await runRound('debate');
+  }
 
-    for (var i = 0; i < AGENTS.length; i++) {
-      var agent = AGENTS[i];
-      setProgress('دور ' + (i + 1) + ' من ' + total + ' — ' + agent.name + '…');
-      var card = makeCard(agent);
-      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-      if (agent.imageOnly) {
-        /* مولّد الصور: برومبت إنجليزي + صورة من Pollinations */
-        var prompt = await englishPrompt(request, outputs, outputs.map(function (o) { return o.text || ''; }).join(' ').slice(0, 800));
-        if (!prompt) prompt = request;
-        var seed = Math.floor(Math.random() * 99999);
-        var url = imageUrl(prompt, 768, 768, seed);
-        fillCard(card, 'الوصف اللي بيتبني عليه الصورة:\n' + prompt, 'pollinations');
-        addImage(card, url, prompt);
-        outputs.push({ id: agent.id, name: agent.name, text: 'برومبت الصورة: ' + prompt, provider: 'pollinations', imgUrl: url, imgPrompt: prompt });
-        continue;
-      }
-
-      var provider = firstProvider(agent.order);
-      if (!provider) {
-        var need = agent.order.filter(function (p) { return PROVIDERS[p].needsKey; })
-          .map(function (p) { return PROVIDERS[p].label; }).join(' / ');
-        disableCard(card, 'مش مفعّل — ضيف مفتاح ' + need + ' من الإعدادات وهيشتغل.');
-        outputs.push({ id: agent.id, name: agent.name, disabled: true, note: 'مش مفعّل — محتاج مفتاح ' + need });
-        continue;
-      }
-
-      var user = 'طلب المستخدم:\n"""\n' + request + '\n"""\n\n' + priorBlock() +
-        'دورك انت (' + agent.name + '): ' + agent.task + '\n\n' + COMMON;
-      try {
-        var res = await callWithProviders(agent.order, agent.system, user, 1200);
-        fillCard(card, res.text, res.provider);
-        outputs.push({ id: agent.id, name: agent.name, text: res.text, provider: res.provider });
-
-        if (agent.image) {
-          var m = /برومبت الصورة\s*:?\s*\n?([\s\S]{5,300})/.exec(res.text);
-          var imgPrompt = m ? m[1].trim().split('\n')[0].replace(/^["'\s]+|["'\s]+$/g, '') : null;
-          if (!imgPrompt) imgPrompt = await englishPrompt(request, outputs, res.text);
-          if (imgPrompt) {
-            var seed2 = Math.floor(Math.random() * 99999);
-            var url2 = imageUrl(imgPrompt, 768, 768, seed2);
-            addImage(card, url2, imgPrompt);
-            outputs[outputs.length - 1].imgUrl = url2;
-            outputs[outputs.length - 1].imgPrompt = imgPrompt;
-          }
-        }
-      } catch (err) {
-        var msg = arabicError(err);
-        failCard(card, msg);
-        outputs.push({ id: agent.id, name: agent.name, error: true, note: msg });
-      }
-    }
-
-    /* الخطة النهائية */
-    setProgress('مدير المشروع بيلخّص خطة واحدة…');
-    var sumCard = makeCard(SUMMARY_AGENT);
-    sumCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    var texts = outputs.filter(function (o) { return o.text; });
-    if (!texts.length) {
-      failCard(sumCard, 'مفيش ردود ألخّصها — محتاج مفتاح واحد على الأقل شغال.');
-      outputs.push({ id: 'sum', name: SUMMARY_AGENT.name, error: true, note: 'مفيش ردود ألخّصها' });
-    } else {
-      var sumUser = 'طلب المستخدم:\n"""\n' + request + '\n"""\n\nكلام الفريق:\n' +
-        texts.map(function (o) { return '— ' + o.name + ':\n' + String(o.text).slice(0, 1200); }).join('\n\n') +
-        '\n\nدورك: اطلع الخطة النهائية الواحدة بالشكل المطلوب.';
-      try {
-        var sum = await callWithProviders(['gemini', 'groq', 'openrouter'], SUMMARY_SYSTEM, sumUser, 1400);
-        fillCard(sumCard, sum.text, sum.provider);
-        outputs.push({ id: 'sum', name: SUMMARY_AGENT.name, text: sum.text, provider: sum.provider });
-      } catch (err) {
-        var sm = arabicError(err);
-        failCard(sumCard, sm);
-        outputs.push({ id: 'sum', name: SUMMARY_AGENT.name, error: true, note: sm });
-      }
-    }
-
-    lastOutputs = outputs;
-    saveLast({ request: request, outputs: outputs, at: Date.now() });
+  async function summarize() {
+    if (busy || !state.blocks.length) return;
+    setBusy(true, 'بيلخّص…');
+    await runSummary();
     setProgress('');
-    renderInstinctCard();
-    elRun.disabled = false;
-    elRun.textContent = 'شغّل تاني';
-    elClear.hidden = false;
-    busy = false;
-    if (outputs.some(function (o) { return o.error; })) {
-      showAlert('بعض المساعدين وقعوا — كل كارت مكتوب فيه السبب، والباقي كمّل شغله.');
-    }
+    setBusy(false);
+  }
+
+  function sendUserMessage() {
+    var t = (elMsg.value || '').trim();
+    if (!t) { elMsg.focus(); return; }
+    state.blocks.push({ kind: 'user', text: t, round: state.rounds || 1, at: Date.now() });
+    elMsg.value = '';
+    saveState(); renderFeed(); scrollToLast();
+    showAlert('');
   }
 
   /* ---------------- الإعدادات ---------------- */
@@ -665,18 +787,33 @@
   }
 
   /* ---------------- الأحداث ---------------- */
-  elRun.addEventListener('click', runTeam);
+  elRun.addEventListener('click', function () {
+    if (state.blocks.length && !busy) {
+      /* لو فيه جلسة، الزرار بيعمل طلب جديد */
+      state = { request: '', blocks: [], rounds: 0 };
+      saveState(); renderFeed();
+      elReq.value = ''; elReq.focus();
+      elRun.textContent = 'شغّل الفريق';
+      elClear.hidden = true;
+      return;
+    }
+    startSession();
+  });
+
   elClear.addEventListener('click', function () {
-    elResults.innerHTML = '';
-    elReq.value = '';
-    lastOutputs = [];
+    state = { request: '', blocks: [], rounds: 0 };
+    saveState(); renderFeed();
+    elReq.value = ''; elMsg.value = '';
     elClear.hidden = true;
     elRun.textContent = 'شغّل الفريق';
     showAlert('');
-    try { localStorage.removeItem(LS.last); } catch (e) {}
-    renderInstinctCard();
     elReq.focus();
   });
+
+  elSend.addEventListener('click', sendUserMessage);
+  elDebate.addEventListener('click', debate);
+  elSum.addEventListener('click', summarize);
+
   $('btnSettings').addEventListener('click', openSheet);
   $('btnOpenSetup').addEventListener('click', openSheet);
   $('btnCloseSheet').addEventListener('click', closeSheet);
@@ -708,7 +845,6 @@
     }
     showAlert('');
     closeSheet();
-    elRun.textContent = 'شغّل الفريق';
     if (!anyTextProvider()) showAlert('لسه مفيش مفتاح شغال — ضيف واحد على الأقل عشان الفريق يرد.');
   });
 
@@ -732,14 +868,9 @@
   /* تثبيت */
   var deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault();
-    deferredPrompt = e;
-    elInstallHint.hidden = false;
+    e.preventDefault(); deferredPrompt = e; elInstallHint.hidden = false;
   });
-  window.addEventListener('appinstalled', function () {
-    elInstallHint.hidden = true;
-    deferredPrompt = null;
-  });
+  window.addEventListener('appinstalled', function () { elInstallHint.hidden = true; deferredPrompt = null; });
   elInstallBtn.addEventListener('click', function () {
     if (deferredPrompt) {
       deferredPrompt.prompt();
@@ -757,7 +888,17 @@
   updateBadges();
   elKeyHint.hidden = anyTextProvider();
   updateOnline();
-  restoreLast();
+
+  var saved = loadState();
+  if (saved && saved.blocks && saved.blocks.length) {
+    state = saved;
+    /* لو الجلسة اتقطعت أثناء الشغل، شيل علامة الانتظار */
+    state.blocks.forEach(function (b) { if (b.pending) { b.pending = false; b.error = true; b.note = 'اتقطع قبل ما يخلص — اضغط «لخّص الخطة» أو كمّل بالجولة.'; } });
+    elReq.value = state.request || '';
+    elRun.textContent = 'طلب جديد';
+    elClear.hidden = false;
+  }
+  renderFeed();
 
   if (/iPhone|iPad|iPod/.test(navigator.userAgent) && !standalone()) {
     elInstallHint.hidden = false;
